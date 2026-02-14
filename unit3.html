@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UNIT III – Data Structures</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Fira+Code&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --accent:#00e5ff;
+  --bg1:#0f172a;
+  --bg2:#1e293b;
+  --card:#1e293b;
+  --code-bg:#0b1120;
+}
+
+/* ===== BODY ===== */
+body{
+  margin:0;
+  overflow-x:hidden;
+  font-family:'Outfit',sans-serif;
+  background:linear-gradient(135deg,var(--bg1),#111827);
+  color:#f1f5f9;
+  padding-top:120px; /* prevent navbar overlap */
+}
+
+/* ===== NAVBAR ===== */
+.main-navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:120px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 5%;
+  background:#0f172a;
+  box-shadow:0 5px 25px rgba(0,229,255,0.15);
+  z-index:3000;
+  box-sizing:border-box;
+}
+
+.logo-container{
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+
+.logo-text{
+  font-size:16px;
+  font-weight:700;
+  color:var(--accent);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+
+.logo-container img{
+  height:80px;
+  border-radius:10px;
+  cursor:pointer;
+  background: transparent;  /* Prevent weird background overlay */
+  display:block;
+}
+
+.logo-container img:hover{
+  box-shadow:0 0 25px rgba(0,229,255,0.5);
+  transform:scale(1.03);
+}
+
+
+.logo-text{
+  font-size:18px;
+  font-weight:700;
+  color:var(--accent);
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:25px;
+  margin:0;
+  padding:0;
+}
+
+.nav-links li{
+  list-style:none;
+}
+
+.nav-links a{
+  display:inline-block;
+  text-decoration:none;
+  color:white;
+  padding:10px 20px;
+  border-radius:6px;
+  transition:0.3s ease;
+  font-weight:600;
+}
+
+.nav-links a:hover{
+  background:var(--accent);
+  color:#000;
+}
+
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  position:fixed;
+  top:120px;
+  left:0;
+  width:280px;
+  height:calc(100vh - 120px);
+  background:#111827;
+  padding:2rem 1.5rem;
+  overflow-y:auto;
+  border-right:1px solid rgba(0,229,255,.2);
+  box-sizing:border-box;
+  z-index: 1000;
+}
+
+.sidebar .main-topic{
+  font-weight:700;
+  margin:15px 0 8px;
+  color:#ffffff;
+}
+
+.sidebar a{
+  display:block;
+  padding:6px 10px;
+  text-decoration:none;
+  color:#cbd5e1;
+  border-radius:6px;
+  font-size:14px;
+  z-index: 2000;
+}
+
+.sidebar a.level-2{
+  padding-left:25px;
+  font-size:13px;
+  opacity:.85;
+}
+
+.sidebar a:hover{
+  background:rgba(0,229,255,.15);
+  color:var(--accent);
+}
+
+.sidebar a.level-3{
+  padding-left:45px;
+  font-size:12px;
+  opacity:0.75;
+  color:#94a3b8;
+}
+
+.sidebar a.level-3:hover{
+  color:var(--accent);
+}
+
+/* ===== ACTIVE SIDEBAR LINK ===== */
+.sidebar a.active{
+  background: rgba(0,229,255,0.25);
+  color: var(--accent);
+  font-weight: 600;
+  border-left: 3px solid var(--accent);
+}
+
+
+/* ===== MAIN CONTENT ===== */
+.main-content{
+  margin-left:300px;
+  padding:3rem;
+}
+
+.section{
+  background:var(--card);
+  padding:50px;
+  border-radius:20px;
+  margin-bottom:80px;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+  scroll-margin-top:130px;
+}
+
+.topic-header{
+  font-size:2rem;
+  font-weight:800;
+  border-left:6px solid var(--accent);
+  padding-left:15px;
+}
+
+.badge-unit{
+  background:var(--accent);
+  color:#000;
+  padding:6px 20px;
+  border-radius:30px;
+  font-weight:700;
+  display:inline-block;
+  margin-bottom:15px;
+}
+
+/* ===== THEORY CARD ===== */
+.theory-card{
+  background:#0f172a;
+  padding:25px;
+  margin:30px 0;
+  border-radius:15px;
+  border-left:4px solid var(--accent);
+  scroll-margin-top: 120px; /* navbar height + little spacing */
+}
+
+/* ===== IMAGE STYLING ===== */
+.content-image{
+    width:60%;
+    max-width:650px;
+    display:block;
+    margin:30px auto;
+    border-radius:18px;
+    padding:10px; /* Adds spacing for glow */
+    background:rgba(0,229,255,0.05); /* Soft neon background */
+    box-shadow:0 10px 30px rgba(0,229,255,0.15);
+    transition:0.3s ease;
+}
+
+.content-image:hover{
+    box-shadow:0 0 35px rgba(0,229,255,0.6);
+    transform:scale(1.02);
+}
+
+/* ===== CODE + OUTPUT ===== */
+.ide-shell{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  margin-top:20px;
+}
+
+.code-block{
+  background:var(--code-bg);
+  padding:20px;
+  border-radius:15px;
+}
+
+textarea{
+  width:100%;
+  min-height:220px;
+  background:transparent;
+  color:#34d399;
+  font-family:'Fira Code',monospace;
+  border:none;
+  resize:none;
+  outline:none;
+}
+
+.output-block{
+  background:#111827;
+  padding:20px;
+  border-radius:15px;
+  border-left:4px solid var(--accent);
+}
+
+.output-title{
+  color:var(--accent);
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.console{
+  font-family:'Fira Code',monospace;
+  color:#00ff88;
+  white-space:pre-line;
+}
+
+.menu-toggle{
+    font-size:28px;
+    color:white;
+    cursor:pointer;
+    display:none;
+}
+
+button{
+  margin-top:10px;
+  padding:8px 16px;
+  background:#00e5ff;
+  border:none;
+  border-radius:6px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#00c4d4;
+}
+
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:992px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .sidebar{
+        left:-280px;
+        transition:0.3s ease;
+    }
+
+    .sidebar.active{
+        left:0;
+    }
+
+    .main-content{
+        margin-left:0;
+    }
+
+    .content-image{
+        width:90%;
+    }
+
+    .logo-container img{
+    height:55px;
+    }
+
+    .logo-text{
+        display:none;
+    }
+}
+
+/* FIX LOGO GLOW */
+.main-navbar{
+    overflow:visible;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#0f172a;
+  border-top:2px solid var(--accent);
+  padding:40px 20px;
+  text-align:center;
+  margin-top:80px;
+}
+
+footer h3{
+  margin:0;
+  color:var(--accent);
+}
+
+footer p{
+  margin:6px 0;
+  color:#cbd5e1;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="main-navbar">
+  <div class="logo-container">
+    <a href="index.html">
+      <img src="https://play-lh.googleusercontent.com/Hx0mvInDf5ipoPm-MYbeBidHDJgxs4Q6fa_bikOYT0rhySHn72CaZHGLRTWBkS_AIZ0=w240-h480-rw" alt="Logo">
+    </a>
+    <span class="logo-text">ANURAG UNIVERSITY — DATA STRUCTURES</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+  </ul>
+  <div class="menu-toggle" onclick="toggleSidebar()">
+    ☰
+  </div>
+</nav>
+
+
+
+
+<!-- SIDEBAR -->
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+
+  <div class="main-topic">UNIT III</div>
+
+  <!-- ================= CHAPTER 1 ================= -->
+  <div class="main-topic">Chapter 1 – Introduction to Data Structures</div>
+
+  <a href="#c1-intro" class="level-2">1.1 What is Data Structure?</a>
+  <a href="#c1-need" class="level-2">1.2 Why We Need Data Structures?</a>
+  <a href="#c1-types" class="level-2">1.3 Types of Data Structures</a>
+  <a href="#c1-linear" class="level-2">1.4 Linear Data Structures</a>
+  <a href="#c1-linear-features" class="level-3">1.4.1 Characteristics</a>
+  <a href="#c1-linear-examples" class="level-3">1.4.2 Examples</a>
+  <a href="#c1-linear-advantages" class="level-3">1.4.3 Advantages</a>
+  <a href="#c1-nonlinear" class="level-2">1.5 Non-Linear Data Structures</a>
+  <a href="#c1-nonlinear-features" class="level-3">1.5.1 Characteristics</a>
+  <a href="#c1-nonlinear-examples" class="level-3">1.5.2 Examples</a>
+  <a href="#c1-nonlinear-advantages" class="level-3">1.5.3 Advantages</a>
+  <a href="#c1-characteristics" class="level-2">1.6 Characteristics</a>
+  <a href="#c1-classification" class="level-2">1.7 Classification</a>
+  <a href="#c1-operations" class="level-2">1.8 Basic Operations</a>
+  <a href="#c1-applications" class="level-2">1.9 Applications</a>
+  <a href="#c1-advantages" class="level-2">1.10 Advantages</a>
+
+<!-- ================= CHAPTER 2 ================= -->
+<div class="main-topic">Chapter 2 – Stacks</div>
+
+<a href="#stack-intro" class="level-2">2.1 Introduction</a>
+<a href="#stack-lifo" class="level-2">2.2 LIFO Principle</a>
+<a href="#stack-operations" class="level-2">2.3 Stack Operations</a>
+<a href="#stack-array" class="level-2">2.4 Implementation Using Array</a>
+<a href="#stack-top" class="level-3">2.4.1 Top Variable</a>
+<a href="#stack-overflow" class="level-3">2.4.2 Overflow Condition</a>
+<a href="#stack-underflow" class="level-3">2.4.3 Underflow Condition</a>
+<a href="#stack-example" class="level-2">2.5 Example Program</a>
+<a href="#stack-applications" class="level-2">2.6 Applications</a>
+<a href="#stack-evaluation" class="level-2">2.7 Expression Evaluation</a>
+<a href="#infix" class="level-3">2.7.1 Infix Expression</a>
+<a href="#prefix" class="level-3">2.7.2 Prefix Expression</a>
+<a href="#postfix" class="level-3">2.7.3 Postfix Expression</a>
+<a href="#infix-postfix" class="level-3">2.7.4 Infix to Postfix</a>
+<a href="#postfix-eval" class="level-3">2.7.5 Postfix Evaluation</a>
+<a href="#stack-advantages" class="level-2">2.8 Advantages</a>
+<a href="#stack-exam" class="level-2">2.9 Exam Points</a>
+
+<!-- ================= CHAPTER 3 ================= -->
+<div class="main-topic">Chapter 3 – Queues</div>
+
+<a href="#queue-intro" class="level-2">3.1 Introduction</a>
+<a href="#queue-fifo" class="level-2">3.2 FIFO Principle</a>
+<a href="#queue-operations" class="level-2">3.3 Queue Operations</a>
+<a href="#queue-array" class="level-2">3.4 Implementation Using Array</a>
+<a href="#queue-overflow" class="level-3">3.4.1 Overflow Condition</a>
+<a href="#queue-underflow" class="level-3">3.4.2 Underflow Condition</a>
+<a href="#queue-example" class="level-2">3.5 Example Program (Python)</a>
+<a href="#queue-types" class="level-2">3.6 Types of Queues</a>
+<a href="#queue-applications" class="level-2">3.7 Applications</a>
+<a href="#queue-advantages" class="level-2">3.8 Advantages</a>
+<a href="#queue-exam" class="level-2">3.9 Exam Points</a>
+
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+<div class="section">
+
+<span class="badge-unit">Chapter 1</span>
+<h2 class="topic-header">Introduction to Data Structures</h2>
+
+<div class="theory-card" id="c1-intro">
+<h4>1.1 What is a Data Structure?</h4>
+<p>
+A Data Structure is a way of organizing and storing data so that it can be accessed and modified efficiently.
+</p>
+<p>
+It helps in performing operations like searching, inserting and deleting easily.
+</p>
+
+<img src="https://miro.medium.com/1*J38nYZU7gzu-4lQmtjlSUw.jpeg" class="content-image" alt="Data Structure Diagram">
+
+</div>
+
+<!-- Your ----------------------------------------------------------------------------------------------------------------------------------------------------------------- comment  -->
+
+<div class="theory-card" id="c1-need">
+<h4>1.2 Why We Need Data Structures?</h4>
+
+<p>
+Data Structures are required to:
+</p>
+
+<ul>
+<li>Store large amounts of data efficiently</li>
+<li>Reduce time complexity</li>
+<li>Improve program performance</li>
+<li>Organize data properly</li>
+</ul>
+
+<p>
+Without data structures, managing data becomes difficult
+when size increases.
+</p>
+
+</div>
+
+<!-- Your ----------------------------------------------------------------------------------------------------------------------------------------------------------------- comment  -->
+
+<div class="theory-card" id="c1-types">
+<h4>1.3 Types of Data Structures</h4>
+
+<p>
+Data Structures are mainly classified into:
+</p>
+
+<ul>
+<li><strong>Linear Data Structures</strong></li>
+<li><strong>Non-Linear Data Structures</strong></li>
+</ul>
+
+<p>
+We will understand both in detail below.
+</p>
+
+<img src="https://www.hello-algo.com/en/chapter_data_structure/classification_of_data_structure.assets/classification_logic_structure.png" class="content-image">
+
+</div>
+
+<!-- Your ----------------------------------------------------------------------------------------------------------------------------------------------------------------- comment  -->
+
+<div class="theory-card" id="c1-linear">
+<h4>1.4 Linear Data Structures</h4>
+<p>
+In linear data structures, elements are arranged sequentially.
+</p>
+<p>Examples: Array, Stack, Queue, Linked List</p>
+</div>
+
+<div class="theory-card" id="c1-linear-features">
+<h4>1.4.1 Characteristics of Linear Data Structures</h4>
+
+<ul>
+<li>Elements are arranged sequentially.</li>
+<li>Each element has a unique predecessor and successor (except first and last).</li>
+<li>Memory can be static or dynamic.</li>
+<li>Traversal is straightforward.</li>
+</ul>
+
+<p>
+Linear data structures are easier to implement and understand.
+</p>
+
+</div>
+
+<div class="theory-card" id="c1-linear-examples">
+<h4>1.4.2 Examples of Linear Data Structures</h4>
+
+<ul>
+<li><strong>Array</strong> – Fixed size collection</li>
+<li><strong>Stack</strong> – LIFO principle</li>
+<li><strong>Queue</strong> – FIFO principle</li>
+<li><strong>Linked List</strong> – Dynamic memory based</li>
+</ul>
+
+<p>
+These are widely used in real-time applications.
+</p>
+
+</div>
+
+<div class="theory-card" id="c1-linear-advantages">
+<h4>1.4.3 Advantages of Linear Data Structures</h4>
+
+<ul>
+<li>Simple implementation</li>
+<li>Easy traversal</li>
+<li>Efficient memory usage (in dynamic forms)</li>
+<li>Better performance for sequential processing</li>
+</ul>
+
+</div>
+
+<!-- Your ----------------------------------------------------------------------------------------------------------------------------------------------------------------- comment  -->
+
+<div class="theory-card" id="c1-nonlinear">
+<h4>1.5 Non-Linear Data Structures</h4>
+<p>
+In non-linear data structures, elements are arranged hierarchically.
+</p>
+<p>Examples: Tree, Graph</p>
+</div>
+
+<div class="theory-card" id="c1-nonlinear-features">
+<h4>1.5.1 Characteristics of Non-Linear Data Structures</h4>
+
+<ul>
+<li>Elements are arranged hierarchically.</li>
+<li>One element can connect to multiple elements.</li>
+<li>Traversal is complex.</li>
+<li>Used for representing real-world relationships.</li>
+</ul>
+
+</div>
+
+<div class="theory-card" id="c1-nonlinear-examples">
+<h4>1.5.2 Examples of Non-Linear Data Structures</h4>
+
+<ul>
+<li><strong>Tree</strong> – Hierarchical data representation</li>
+<li><strong>Graph</strong> – Network relationships</li>
+<li><strong>Heap</strong> – Priority-based structure</li>
+</ul>
+
+</div>
+
+<div class="theory-card" id="c1-nonlinear-advantages">
+<h4>1.5.3 Advantages of Non-Linear Data Structures</h4>
+
+<ul>
+<li>Represents complex relationships</li>
+<li>Efficient searching (e.g., Binary Search Tree)</li>
+<li>Suitable for hierarchical data</li>
+<li>Used in databases and networking</li>
+</ul>
+
+</div>
+
+<!-- Your ----------------------------------------------------------------------------------------------------------------------------------------------------------------- comment  -->
+
+<div class="theory-card" id="c1-characteristics">
+<h4>1.6 Characteristics of Data Structures</h4>
+
+<p>
+A good data structure should have the following characteristics:
+</p>
+
+<ul>
+<li><strong>Efficiency</strong> – Should use minimum memory and execute quickly.</li>
+<li><strong>Simplicity</strong> – Easy to understand and implement.</li>
+<li><strong>Scalability</strong> – Should handle large amount of data.</li>
+<li><strong>Flexibility</strong> – Should allow easy modification.</li>
+</ul>
+
+<p>
+Choosing the correct data structure improves program performance.
+</p>
+
+</div>
+
+<!-- Your ----------------------------------------------------------------------------------------------------------------------------------------------------------------- comment  -->
+
+<div class="theory-card" id="c1-classification">
+<h4>1.7 Classification of Data Structures</h4>
+
+<p>
+Data structures are broadly classified into:
+</p>
+
+<ul>
+<li><strong>Primitive Data Structures</strong></li>
+<li><strong>Non-Primitive Data Structures</strong></li>
+</ul>
+
+<h5>Primitive Data Structures</h5>
+<p>
+Basic data types provided by C language:
+</p>
+<ul>
+<li>int</li>
+<li>float</li>
+<li>char</li>
+<li>double</li>
+</ul>
+
+<h5>Non-Primitive Data Structures</h5>
+<p>
+Derived from primitive types:
+</p>
+<ul>
+<li>Array</li>
+<li>Structure</li>
+<li>Stack</li>
+<li>Queue</li>
+<li>Linked List</li>
+</ul>
+
+<img src="https://dotnettrickscloud.blob.core.windows.net/article/data%20structures/3720231123132517.webp" class="content-image" alt="Data Structure Diagram">
+
+</div>
+
+<!-- Your ----------------------------------------------------------------------------------------------------------------------------------------------------------------- comment  -->
+
+<div class="theory-card" id="c1-operations">
+<h4>1.8 Basic Operations on Data Structures</h4>
+
+<p>
+Every data structure supports some common operations:
+</p>
+
+<ul>
+<li><strong>Traversal</strong> – Accessing each element.</li>
+<li><strong>Insertion</strong> – Adding new element.</li>
+<li><strong>Deletion</strong> – Removing element.</li>
+<li><strong>Searching</strong> – Finding element.</li>
+<li><strong>Sorting</strong> – Arranging elements.</li>
+<li><strong>Merging</strong> – Combining two structures.</li>
+</ul>
+
+<p>
+These operations help in managing data effectively.
+</p>
+
+</div>
+
+<!-- Your ----------------------------------------------------------------------------------------------------------------------------------------------------------------- comment  -->
+
+<div class="theory-card" id="c1-applications">
+<h4>1.9 Real-Life Applications of Data Structures</h4>
+
+<ul>
+<li><strong>Browser History</strong> → Stack</li>
+<li><strong>Printer Queue</strong> → Queue</li>
+<li><strong>File System</strong> → Tree</li>
+<li><strong>Social Networks</strong> → Graph</li>
+<li><strong>Undo/Redo</strong> → Stack</li>
+</ul>
+
+<p>
+Data structures are used in almost every software application.
+</p>
+
+</div>
+
+<!-- Your ----------------------------------------------------------------------------------------------------------------------------------------------------------------- comment  -->
+
+<div class="theory-card" id="c1-advantages">
+<h4>1.10 Advantages of Data Structures</h4>
+
+<ul>
+<li>Improves program efficiency</li>
+<li>Reduces time complexity</li>
+<li>Optimizes memory usage</li>
+<li>Helps in large scale application development</li>
+<li>Foundation for algorithms</li>
+</ul>
+
+</div>
+</div>
+
+<div class="section">
+
+<span class="badge-unit">Chapter 2</span>
+<h2 class="topic-header">Stacks</h2>
+
+<!-- 2.1 INTRODUCTION -->
+<div class="theory-card" id="stack-intro">
+<h4>2.1 Introduction to Stack</h4>
+
+<p>
+A <strong>Stack</strong> is a linear data structure that follows
+<strong>LIFO (Last In First Out)</strong> principle.
+</p>
+
+<p>
+Example:
+Stack of plates — the last plate placed is the first one removed.
+</p>
+
+<img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/20230726165552/Stack-Data-Structure.png" class="content-image">
+
+</div>
+
+<!-- 2.2 LIFO -->
+<div class="theory-card" id="stack-lifo">
+<h4>2.2 LIFO Principle</h4>
+
+<p>
+LIFO means:
+</p>
+
+<ul>
+<li>Last element inserted is removed first</li>
+<li>Insertion and deletion happen at one end (TOP)</li>
+</ul>
+
+<pre>
+Push 10
+Push 20
+Push 30
+
+Pop → 30
+</pre>
+
+</div>
+
+<!-- 2.3 OPERATIONS -->
+<div class="theory-card" id="stack-operations">
+<h4>2.3 Stack Operations</h4>
+
+<ul>
+<li><strong>Push</strong> – Insert element</li>
+<li><strong>Pop</strong> – Remove element</li>
+<li><strong>Peek</strong> – View top element</li>
+<li><strong>IsEmpty</strong></li>
+<li><strong>IsFull</strong></li>
+</ul>
+
+</div>
+
+<!-- 2.4 ARRAY IMPLEMENTATION -->
+<div class="theory-card" id="stack-array">
+<h4>2.4 Implementation Using Array</h4>
+
+<p>
+Stack can be implemented using an array.
+We use a variable called <strong>top</strong>.
+</p>
+
+<ul>
+<li>Initially top = -1</li>
+<li>Push → top++</li>
+<li>Pop → top--</li>
+</ul>
+
+</div>
+
+<div class="theory-card" id="stack-top">
+<h4>2.4.1 Top Variable</h4>
+<p>
+The <strong>top</strong> variable keeps track of the last inserted element.
+Initially, top = -1.
+</p>
+<img src="https://media.geeksforgeeks.org/wp-content/uploads/20240606181023/Top-or-Peek-Operation-in-Stack-(1).webp" class="content-image">
+</div>
+
+<div class="theory-card" id="stack-overflow">
+<h4>2.4.2 Stack Overflow</h4>
+<p>
+Overflow occurs when we try to push element
+when stack is already full.
+Condition:
+</p>
+<pre>
+if(top == MAX-1)
+</pre>
+</div>
+
+<div class="theory-card" id="stack-underflow">
+<h4>2.4.3 Stack Underflow</h4>
+<p>
+Underflow occurs when we try to pop
+from an empty stack.
+Condition:
+</p>
+<pre>
+if(top == -1)
+</pre>
+</div>
+
+<div class="theory-card" id="stack-example">
+<h4>2.5 Stack Implementation Using Array (Python)</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea readonly>
+MAX = 5
+stack = []
+
+def push(value):
+    if len(stack) == MAX:
+        print("Stack Overflow")
+    else:
+        stack.append(value)
+
+def pop():
+    if not stack:
+        print("Stack Underflow")
+    else:
+        print("Popped:", stack.pop())
+
+def display():
+    if not stack:
+        print("Stack is Empty")
+    else:
+        for item in reversed(stack):
+            print(item)
+
+# Sample Execution
+push(10)
+push(20)
+push(30)
+
+display()
+pop()
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+30
+20
+10
+Popped: 30
+</div>
+</div>
+
+</div>
+</div>
+
+
+<div class="theory-card" id="stack-applications">
+<h4>2.6 Applications of Stack</h4>
+
+<ul>
+<li>Undo / Redo operations</li>
+<li>Browser back button</li>
+<li>Expression evaluation</li>
+<li>Recursion (Function Call Stack)</li>
+<li>Parenthesis checking</li>
+</ul>
+
+</div>
+
+<div class="theory-card" id="stack-evaluation">
+<h4>2.7 Evaluation of Expression</h4>
+
+<p>
+Stacks are used in:
+</p>
+
+<ul>
+<li>Infix to Postfix conversion</li>
+<li>Postfix evaluation</li>
+<li>Prefix evaluation</li>
+</ul>
+
+<p>
+Example:
+</p>
+
+<pre>
+Infix:  A + B
+Postfix: AB+
+</pre>
+
+<img src="https://learnloner.com/wp-content/uploads/2023/08/Infic-Prefix-Postfix.png" class="content-image" alt="Expression Evaluation">
+
+</div>
+
+<div class="theory-card" id="infix">
+<h4>2.7.1 Infix Expression</h4>
+
+<p>
+Infix expression is the normal mathematical expression.
+</p>
+
+<pre>
+A + B
+( A + B ) * C
+</pre>
+
+<p>
+Operator is written between operands.
+</p>
+
+<p>
+Example:
+</p>
+
+<pre>
+5 + 3
+</pre>
+
+<p>
+This is easy for humans but difficult for computers.
+</p>
+</div>
+
+<div class="theory-card" id="prefix">
+<h4>2.7.2 Prefix Expression</h4>
+
+<p>
+Prefix expression is also called Polish notation.
+</p>
+
+<pre>
++ A B
+* + A B C
+</pre>
+
+<p>
+Operator comes before operands.
+</p>
+
+<p>
+Example:
+</p>
+
+<pre>
++ 5 3
+</pre>
+
+<p>
+No brackets are required.
+</p>
+</div>
+
+<div class="theory-card" id="postfix">
+<h4>2.7.3 Postfix Expression</h4>
+
+<p>
+Postfix expression is also called Reverse Polish notation.
+</p>
+
+<pre>
+A B +
+A B + C *
+</pre>
+
+<p>
+Operator comes after operands.
+</p>
+
+<p>
+Example:
+</p>
+
+<pre>
+5 3 +
+</pre>
+
+<p>
+Very easy for stack evaluation.
+</p>
+</div>
+
+<div class="theory-card" id="infix-postfix">
+<h4>2.7.4 Infix to Postfix Conversion</h4>
+
+<p>
+Algorithm:
+</p>
+
+<ul>
+<li>Scan expression from left to right</li>
+<li>If operand → add to output</li>
+<li>If operator → push to stack</li>
+<li>If '(' → push to stack</li>
+<li>If ')' → pop until '('</li>
+</ul>
+
+<p>
+Example:
+</p>
+
+<pre>
+Infix:  A + B
+Postfix: A B +
+</pre>
+
+</div>
+
+<div class="theory-card" id="postfix-eval">
+<h4>2.7.5 Postfix Evaluation Program (Python)</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea readonly>
+def evaluate_postfix(exp):
+    stack = []
+
+    for ch in exp:
+        if ch.isdigit():
+            stack.append(int(ch))
+        else:
+            val1 = stack.pop()
+            val2 = stack.pop()
+
+            if ch == '+':
+                stack.append(val2 + val1)
+            elif ch == '-':
+                stack.append(val2 - val1)
+            elif ch == '*':
+                stack.append(val2 * val1)
+            elif ch == '/':
+                stack.append(val2 // val1)
+
+    return stack.pop()
+
+# Example
+expression = "23+"
+result = evaluate_postfix(expression)
+print("Result =", result)
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+Result = 5
+</div>
+</div>
+
+</div>
+
+<p>Expression "23+" means 2 + 3.</p>
+
+</div>
+
+
+<div class="theory-card" id="stack-advantages">
+<h4>2.8 Advantages of Stack</h4>
+
+<ul>
+<li>Simple to implement</li>
+<li>Efficient memory usage</li>
+<li>Easy data management</li>
+<li>Fast insertion & deletion</li>
+</ul>
+
+</div>
+
+<div class="theory-card" id="stack-exam">
+<h4>2.9 Important Exam Points</h4>
+
+<ul>
+<li>Stack follows LIFO principle.</li>
+<li>Push → insertion</li>
+<li>Pop → deletion</li>
+<li>Implemented using array or linked list.</li>
+<li>Frequently asked 5-mark & 10-mark question.</li>
+</ul>
+
+<p>
+Exam Definition:
+</p>
+
+<p>
+A Stack is a linear data structure that follows
+Last In First Out (LIFO) principle where insertion
+and deletion occur at one end called TOP.
+</p>
+
+</div>
+</div>
+
+<div class="section">
+
+<span class="badge-unit">Chapter 3</span>
+<h2 class="topic-header">Queues</h2>
+
+<!-- 3.1 INTRODUCTION -->
+<div class="theory-card" id="queue-intro">
+<h4>3.1 Introduction to Queue</h4>
+
+<p>
+A <strong>Queue</strong> is a linear data structure that follows 
+<strong>FIFO (First In First Out)</strong> principle.
+</p>
+
+<p>
+Example:
+Queue at ticket counter — first person entering the queue 
+is served first.
+</p>
+
+<img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/20230726165642/Queue-Data-structure1.png" class="content-image" alt="Expression Evaluation">
+
+</div>
+
+<!-- 3.2 FIFO -->
+<div class="theory-card" id="queue-fifo">
+<h4>3.2 FIFO Principle</h4>
+
+<ul>
+<li>First element inserted is removed first.</li>
+<li>Insertion happens at <strong>rear</strong>.</li>
+<li>Deletion happens at <strong>front</strong>.</li>
+</ul>
+
+<pre>
+Insert 10
+Insert 20
+Insert 30
+
+Delete → 10
+</pre>
+
+</div>
+
+<!-- 3.3 OPERATIONS -->
+<div class="theory-card" id="queue-operations">
+<h4>3.3 Queue Operations</h4>
+
+<ul>
+<li><strong>Enqueue</strong> – Insert element</li>
+<li><strong>Dequeue</strong> – Remove element</li>
+<li><strong>Peek</strong> – View front element</li>
+<li><strong>IsEmpty</strong></li>
+<li><strong>IsFull</strong></li>
+</ul>
+
+</div>
+
+<!-- 3.4 ARRAY IMPLEMENTATION -->
+<div class="theory-card" id="queue-array">
+<h4>3.4 Implementation Using Array</h4>
+
+<p>
+Queue can be implemented using array with two variables:
+</p>
+
+<ul>
+<li><strong>front</strong></li>
+<li><strong>rear</strong></li>
+</ul>
+
+<p>
+Initially:
+</p>
+
+<pre>
+front = 0
+rear = -1
+</pre>
+
+</div>
+
+<!-- 3.4.1 OVERFLOW -->
+<div class="theory-card" id="queue-overflow">
+<h4>3.4.1 Queue Overflow</h4>
+
+<p>
+Overflow occurs when we try to insert into a full queue.
+</p>
+
+<pre>
+if rear == MAX-1
+</pre>
+
+</div>
+
+<!-- 3.4.2 UNDERFLOW -->
+<div class="theory-card" id="queue-underflow">
+<h4>3.4.2 Queue Underflow</h4>
+
+<p>
+Underflow occurs when we try to delete from empty queue.
+</p>
+
+<pre>
+if front > rear
+</pre>
+
+</div>
+
+<!-- 3.5 EXAMPLE PROGRAM -->
+<div class="theory-card" id="queue-example">
+<h4>3.5 Queue Implementation Using Array (Python)</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea readonly>
+MAX = 5
+queue = []
+    
+def enqueue(value):
+    if len(queue) == MAX:
+        print("Queue Overflow")
+    else:
+        queue.append(value)
+
+def dequeue():
+    if not queue:
+        print("Queue Underflow")
+    else:
+        print("Deleted:", queue.pop(0))
+
+def display():
+    if not queue:
+        print("Queue is Empty")
+    else:
+        for item in queue:
+            print(item)
+
+# Sample Execution
+enqueue(10)
+enqueue(20)
+enqueue(30)
+
+display()
+dequeue()
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+10
+20
+30
+Deleted: 10
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- 3.6 TYPES -->
+<div class="theory-card" id="queue-types">
+<h4>3.6 Types of Queues</h4>
+
+<ul>
+<li>Simple Queue</li>
+<li>Circular Queue</li>
+<li>Priority Queue</li>
+<li>Double Ended Queue (Deque)</li>
+</ul>
+
+<img src="https://assets.bytebytego.com/diagrams/0366-types-of-queues.png" class="content-image" alt="Expression Evaluation">
+
+</div>
+
+<!-- 3.7 APPLICATIONS -->
+<div class="theory-card" id="queue-applications">
+<h4>3.7 Applications of Queue</h4>
+
+<ul>
+<li>CPU Scheduling</li>
+<li>Printer Queue</li>
+<li>IO Buffers</li>
+<li>Traffic Management</li>
+<li>Breadth First Search (BFS)</li>
+</ul>
+
+</div>
+
+<!-- 3.8 ADVANTAGES -->
+<div class="theory-card" id="queue-advantages">
+<h4>3.8 Advantages of Queue</h4>
+
+<ul>
+<li>Fair processing order</li>
+<li>Easy implementation</li>
+<li>Efficient memory usage</li>
+<li>Widely used in real-time systems</li>
+</ul>
+
+</div>
+
+<!-- 3.9 EXAM POINTS -->
+<div class="theory-card" id="queue-exam">
+<h4>3.9 Important Exam Points</h4>
+
+<ul>
+<li>Queue follows FIFO principle.</li>
+<li>Insertion at rear, deletion at front.</li>
+<li>Uses front and rear pointers.</li>
+<li>Implemented using array or linked list.</li>
+<li>Very important 5 & 10 mark question.</li>
+</ul>
+
+<p>
+Exam Definition:
+</p>
+
+<p>
+A Queue is a linear data structure that follows 
+First In First Out (FIFO) principle where insertion 
+is done at rear and deletion is done at front.
+</p>
+
+</div>
+</div>
+
+
+
+</div>
+
+
+<script>
+
+// Sidebar Toggle (Mobile)
+function toggleSidebar(){
+    document.querySelector(".sidebar").classList.toggle("active");
+}
+
+// Active Sidebar Highlight
+const sections = document.querySelectorAll(".theory-card");
+const navLinks = document.querySelectorAll(".sidebar a");
+
+window.addEventListener("scroll", () => {
+
+  let current = "";
+
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 150;
+
+    if (window.scrollY >= sectionTop) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.remove("active");
+
+    if (link.getAttribute("href") === "#" + current) {
+      link.classList.add("active");
+    }
+  });
+
+});
+
+</script>
+
+
+</body>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-content">
+    <h3>ANURAG UNIVERSITY</h3>
+    <p>Data Structures Course – B.Tech CSE</p>
+    <p>© 2026 All Rights Reserved</p>
+  </div>
+</footer>
+
+
+</html>
