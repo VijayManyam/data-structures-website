@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1147,3 +1148,1154 @@ document.querySelectorAll('.sidebar a').forEach(anchor => {
 
 </body>
 </html>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UNIT V – Circular & Doubly Linked List</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Fira+Code&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --accent:#00e5ff;
+  --bg1:#0f172a;
+  --card:#1e293b;
+  --code-bg:#0b1120;
+}
+
+/* ================= BODY ================= */
+body{
+  margin:0;
+  font-family:'Outfit',sans-serif;
+  background:linear-gradient(135deg,var(--bg1),#111827);
+  color:#f1f5f9;
+  padding-top:130px;
+  overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+.main-navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:130px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 40px;   /* increase side spacing */
+  background:#0f172a;
+  box-shadow:0 5px 25px rgba(0,229,255,0.15);
+  z-index:3000;
+}
+
+
+.logo-container{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  flex:1;        /* ADD THIS */
+}
+
+.logo-container img{
+  height:75px;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.logo-container img:hover{
+  box-shadow:0 0 25px rgba(0,229,255,0.6);
+}
+
+.logo-text{
+  font-weight:700;
+  color:var(--accent);
+}
+
+/* ===== IMAGE STYLING ===== */
+.content-image{
+    width:60%;
+    max-width:650px;
+    display:block;
+    margin:30px auto;
+    border-radius:18px;
+    padding:10px; /* Adds spacing for glow */
+    background:rgba(0,229,255,0.05); /* Soft neon background */
+    box-shadow:0 10px 30px rgba(0,229,255,0.15);
+    transition:0.3s ease;
+}
+
+.content-image:hover{
+    box-shadow:0 0 35px rgba(0,229,255,0.6);
+    transform:scale(1.02);
+}
+
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:20px;
+  padding:0;
+  margin-right:90px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:white;
+  padding:8px 18px;
+  border-radius:6px;
+  font-weight:600;
+}
+
+.nav-links a:hover{
+  background:var(--accent);
+  color:black;
+}
+
+/* DO NOT hide nav-links in mobile */
+
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  color:white;
+  cursor:pointer;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+  position:fixed;
+  top:130px;
+  left:0;
+  width:280px;
+  height:calc(100vh - 130px);
+  background:#111827;
+  padding:2rem 1.5rem;
+  overflow-y:auto;
+  border-right:1px solid rgba(0,229,255,.2);
+  box-sizing:border-box;
+  transition:0.3s ease;
+  z-index:1000;
+}
+
+/* Hide scrollbar */
+.sidebar::-webkit-scrollbar{ width:0px; }
+.sidebar{ scrollbar-width:none; }
+
+.sidebar .main-topic{
+  font-weight:700;
+  margin:15px 0 8px;
+}
+
+/* Sidebar Base Links */
+.sidebar a{
+  display:block;
+  text-decoration:none;
+  color:#cbd5e1;
+  padding:6px 10px;
+  border-radius:6px;
+  font-size:14px;
+  transition:0.3s;
+}
+
+/* Level 2 */
+.sidebar a.level-2{
+  padding-left:18px;
+  font-size:14px;
+}
+
+/* Level 3 */
+.sidebar a.level-3{
+  padding-left:40px;
+  font-size:13px;
+  opacity:0.85;
+}
+
+/* Hover */
+.sidebar a:hover{
+  background:rgba(0,229,255,.2);
+  color:var(--accent);
+}
+
+/* Active */
+.sidebar a.active{
+  background:rgba(0,229,255,.3);
+  color:var(--accent);
+  border-left:4px solid var(--accent);
+}
+
+.sidebar.active{
+  left:0;
+}
+
+
+/* ================= MAIN CONTENT ================= */
+.main-content{
+  margin-left:280px;
+  padding:3rem;
+}
+
+.section{
+  background:var(--card);
+  padding:50px;
+  border-radius:20px;
+  margin-bottom:80px;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+  scroll-margin-top:130px;
+}
+
+.badge-unit{
+  background:var(--accent);
+  color:#000;
+  padding:6px 20px;
+  border-radius:30px;
+  font-weight:700;
+  display:inline-block;
+  margin-bottom:15px;
+}
+
+.topic-header{
+  font-size:2rem;
+  border-left:6px solid var(--accent);
+  padding-left:15px;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+
+/* ================= IMAGE STYLING ================= */
+.topic-image{
+  display:block;
+  width:60%;
+  margin:30px auto;
+  border-radius:15px;
+  box-shadow:0 0 25px rgba(0,229,255,0.4);
+}
+
+/* ================= THEORY CARD ================= */
+.theory-card{
+  background:#0f172a;
+  padding:25px;
+  border-radius:15px;
+  margin:30px 0;
+  border-left:4px solid var(--accent);
+  scroll-margin-top:140px;
+}
+
+.ide-shell{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-top:20px;
+}
+
+.code-block{
+  background:var(--code-bg);
+  padding:20px;
+  border-radius:10px;
+}
+
+textarea{
+  width:100%;
+  min-height:220px;
+  background:transparent;
+  border:none;
+  color:#34d399;
+  font-family:'Fira Code',monospace;
+  resize:none;
+  outline:none;
+}
+
+.output-block{
+  background:#111827;
+  padding:20px;
+  border-radius:10px;
+  border-left:4px solid var(--accent);
+}
+
+.output-title{
+  color:var(--accent);
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.console{
+  font-family:'Fira Code',monospace;
+  color:#00ff88;
+  white-space:pre-line;
+}
+
+/* ================= FOOTER ================= */
+/* ================= PROFESSIONAL FOOTER ================= */
+
+.main-footer{
+  background:#0b1120;
+  border-top:2px solid var(--accent);
+  padding:50px 8%;
+  color:#cbd5e1;
+  position:relative;
+  z-index:2000;
+}
+
+.footer-container{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:40px;
+}
+
+.footer-left h3{
+  color:var(--accent);
+  margin-bottom:10px;
+}
+
+.footer-center h4,
+.footer-right h4{
+  color:white;
+  margin-bottom:10px;
+}
+
+.footer-center ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.footer-center ul li{
+  margin-bottom:8px;
+}
+
+.footer-center a{
+  text-decoration:none;
+  color:#cbd5e1;
+  transition:0.3s;
+}
+
+.footer-center a:hover{
+  color:var(--accent);
+}
+
+.footer-bottom{
+  margin-top:40px;
+  padding-top:20px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  text-align:center;
+  font-size:14px;
+  color:#94a3b8;
+}
+
+/* Mobile */
+@media(max-width:768px){
+  .footer-container{
+    flex-direction:column;
+  }
+}
+
+
+/* ================= MOBILE ================= */
+@media(max-width:992px){
+
+  .main-navbar{
+    height:90px;
+    padding:0 5px;
+  }
+
+  body{
+    padding-top:90px;
+  }
+
+  .logo-container img{
+    height:60px;
+  }
+
+  .logo-text{
+    display:none;
+  }
+
+  /* Hide Home button on mobile */
+  .nav-links{
+    display:none;
+  }
+
+  /* Show toggle */
+  .menu-toggle{
+    display:block;
+    margin-left:auto;
+    margin-right:50px;
+  }
+
+  .sidebar{
+    top:90px;
+    height:calc(100vh - 90px);
+    left:-280px;
+  }
+
+  .sidebar.active{
+    left:0;        /* show */
+  }
+
+  .main-content{
+    margin-left:0;
+  }
+
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="main-navbar">
+  <div class="logo-container">
+    <a href="index.html">
+      <img src="https://play-lh.googleusercontent.com/Hx0mvInDf5ipoPm-MYbeBidHDJgxs4Q6fa_bikOYT0rhySHn72CaZHGLRTWBkS_AIZ0=w240-h480-rw" alt="Logo">
+    </a>
+    <span class="logo-text">ANURAG UNIVERSITY – DATA STRUCTURES</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+  </ul>
+
+  <div class="menu-toggle" onclick="toggleSidebar()">☰</div>
+
+</nav>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+
+  <div class="main-topic">UNIT V</div>
+
+  <!-- ================= CHAPTER 1 ================= -->
+  <div class="main-topic">Chapter 1 – Circular Linked List</div>
+
+  <a href="#cll-intro" class="level-2">1.1 Introduction</a>
+  <a href="#cll-types" class="level-2">1.2 Types of CLL</a>
+  <a href="#cll-operations" class="level-2">1.3 Operations</a>
+
+  <a href="#cll-insert-beg" class="level-3">1.3.1 Insert at Beginning</a>
+  <a href="#cll-insert-end" class="level-3">1.3.2 Insert at End</a>
+  <a href="#cll-delete" class="level-3">1.3.3 Delete Node</a>
+  <a href="#cll-search" class="level-3">1.3.4 Search</a>
+
+  <a href="#cll-python" class="level-2">1.4 Python Implementation</a>
+  <a href="#cll-complexity" class="level-2">1.5 Time Complexity</a>
+
+
+  <!-- ================= CHAPTER 2 ================= -->
+  <div class="main-topic">Chapter 2 – Doubly Linked List</div>
+
+  <a href="#dll-intro" class="level-2">2.1 Introduction</a>
+  <a href="#dll-structure" class="level-2">2.2 Structure</a>
+  <a href="#dll-operations" class="level-2">2.3 Operations</a>
+
+  <a href="#dll-insert" class="level-3">2.3.1 Insert</a>
+  <a href="#dll-delete" class="level-3">2.3.2 Delete</a>
+  <a href="#dll-traversal" class="level-3">2.3.3 Traversal</a>
+
+  <a href="#dll-python" class="level-2">2.4 Python Implementation</a>
+  <a href="#dll-complexity" class="level-2">2.5 Time Complexity</a>
+
+
+  <!-- ================= CHAPTER 3 ================= -->
+  <div class="main-topic">Chapter 3 – Competitive Programming</div>
+
+  <a href="#cp-intro" class="level-2">3.1 Introduction</a>
+  <a href="#cp-importance" class="level-2">3.2 Why Important?</a>
+  <a href="#cp-strategy" class="level-2">3.3 Strategy</a>
+  <a href="#cp-example" class="level-2">3.4 Example Problem</a>
+  <a href="#cp-tips" class="level-2">3.5 Tips for Beginners</a>
+
+</aside>
+
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="main-content">
+
+<!-- ================= CIRCULAR LINKED LIST SECTION ================= -->
+<div class="section">
+<span class="badge-unit">Chapter 1</span>
+<h2 class="topic-header">Circular Linked List</h2>
+
+<div class="theory-card" id="cll-intro">
+<h4>1.1 Introduction</h4>
+
+<p>
+A <strong>Circular Linked List (CLL)</strong> is a type of linked list 
+where the last node points back to the first node instead of NULL.
+</p>
+
+<p>
+This forms a circular structure.
+</p>
+
+<pre>
+A → B → C → D
+↑           ↓
+← ← ← ← ← ← ←
+</pre>
+
+<p>
+There is no NULL at the end.
+</p>
+
+<img src="https://media.geeksforgeeks.org/wp-content/uploads/20240402130347/circular-linked-list-copy.webp" class="content-image">
+
+</div>
+
+<div class="theory-card" id="cll-types">
+<h4>1.2 Types of Circular Linked List</h4>
+
+<p>There are two types:</p>
+
+<ul>
+<li><strong>Single Circular Linked List</strong> – Last node points to head</li>
+<li><strong>Doubly Circular Linked List</strong> – Last node points to head AND head.prev points to last</li>
+</ul>
+
+<p>
+In both types, there is no NULL pointer.
+Traversal continues infinitely in loop.
+</p>
+
+<img src="https://i.sstatic.net/VJdku.gif" class="content-image">
+
+</div>
+
+
+<div class="theory-card" id="cll-operations">
+<h4>1.3 Operations</h4>
+
+<ul>
+<li>Create</li>
+<li>Insert</li>
+<li>Delete</li>
+<li>Search</li>
+<li>Display</li>
+</ul>
+
+<p>
+All operations must maintain circular property.
+</p>
+
+</div>
+
+<div class="theory-card" id="cll-insert-beg">
+<h4>1.3.1 Insert at Beginning</h4>
+
+<p>
+Steps:
+</p>
+
+<ol>
+<li>Create new node</li>
+<li>Make new node point to head</li>
+<li>Update last node to point to new node</li>
+<li>Update head</li>
+</ol>
+
+<p>
+Important: Last node must always point to head.
+</p>
+
+</div>
+
+<div class="theory-card" id="cll-insert-end">
+<h4>1.3.2 Insert at End</h4>
+
+<p>
+Steps:
+</p>
+
+<ol>
+<li>Create new node</li>
+<li>Traverse till last node</li>
+<li>Update last.next = new node</li>
+<li>new node.next = head</li>
+</ol>
+
+<p>
+Circular link must be maintained.
+</p>
+
+</div>
+
+<div class="theory-card" id="cll-delete">
+<h4>1.3.3 Delete Operation</h4>
+
+<p>
+Deletion requires careful pointer update.
+</p>
+
+<ul>
+<li>If deleting head → update head and last.next</li>
+<li>If deleting middle → bypass node</li>
+<li>If deleting last → update previous.next = head</li>
+</ul>
+
+<p>
+Edge case handling is very important.
+</p>
+
+</div>
+
+<div class="theory-card" id="cll-search">
+<h4>1.3.4 Search Operation</h4>
+
+<p>
+Start from head and move forward until:
+</p>
+
+<ul>
+<li>Element found</li>
+<li>We return to head</li>
+</ul>
+
+<p>
+Time Complexity: O(n)
+</p>
+
+</div>
+
+
+<div class="theory-card" id="cll-python">
+<h4>1.4 Python Implementation</h4>
+<div class="ide-shell">
+<div class="code-block">
+<textarea readonly>
+class Node:
+    def __init__(self,data):
+        self.data=data
+        self.next=None
+
+class CircularLinkedList:
+    def __init__(self):
+        self.head=None
+
+    def insert(self,data):
+        new=Node(data)
+        if not self.head:
+            self.head=new
+            new.next=self.head
+            return
+
+        temp=self.head
+        while temp.next!=self.head:
+            temp=temp.next
+        temp.next=new
+        new.next=self.head
+
+    def display(self):
+        temp=self.head
+        while True:
+            print(temp.data,end=" -> ")
+            temp=temp.next
+            if temp==self.head:
+                break
+        print("(Back to Head)")
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+10 -> 20 -> 30 -> (Back to Head)
+</div>
+</div>
+</div>
+</div>
+
+<div class="theory-card" id="cll-complexity">
+<h4>1.5 Time Complexity</h4>
+
+<ul>
+<li>Insertion: O(n)</li>
+<li>Deletion: O(n)</li>
+<li>Search: O(n)</li>
+<li>Traversal: O(n)</li>
+</ul>
+
+<p>
+Because we may need to traverse the full list.
+</p>
+
+<img src="https://scaler-topics-articles-md.s3.us-west-2.amazonaws.com/time-complexity-of-linked-list.webp" class="content-image">
+
+</div>
+
+
+</div>
+
+<!-- ================= DOUBLY LINKED LIST SECTION ================= -->
+<div class="section">
+
+<span class="badge-unit">Chapter 2</span>
+<h2 class="topic-header">Doubly Linked List</h2>
+
+<div class="theory-card" id="dll-intro">
+<h4>2.1 Introduction</h4>
+
+<p>
+A <strong>Doubly Linked List (DLL)</strong> contains nodes 
+with two pointers:
+</p>
+
+<ul>
+<li><strong>Previous Pointer</strong></li>
+<li><strong>Next Pointer</strong></li>
+</ul>
+
+<pre>
+NULL ← A ⇄ B ⇄ C ⇄ D → NULL
+</pre>
+
+<p>
+This allows traversal in both forward and backward direction.
+</p>
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGjTyb6s0d_aOjcZLUacfk1efAg6uf3LOTzQ&s" class="content-image">
+
+</div>
+
+<div class="theory-card" id="dll-structure">
+<h4>2.2 Structure</h4>
+
+<p>
+Each node contains:
+</p>
+
+<pre>
+| Prev | Data | Next |
+</pre>
+
+<p>
+Prev pointer connects to previous node.
+Next pointer connects to next node.
+</p>
+
+</div>
+
+<div class="theory-card" id="dll-operations">
+<h4>2.3 Operations</h4>
+
+<p>
+The main operations performed on a <strong>Doubly Linked List</strong> are:
+</p>
+
+<ul>
+<li><strong>Insertion</strong> – Adding a new node</li>
+<li><strong>Deletion</strong> – Removing an existing node</li>
+<li><strong>Traversal</strong> – Moving through the list</li>
+<li><strong>Search</strong> – Finding a specific element</li>
+</ul>
+
+<p>
+Because DLL has both <strong>prev</strong> and <strong>next</strong> pointers,
+operations are more flexible compared to Singly Linked List.
+</p>
+
+<p>
+However, we must carefully update both pointers to maintain structure.
+</p>
+
+</div>
+
+<div class="theory-card" id="dll-insert">
+<h4>2.3.1 Insert Operation</h4>
+
+<p>
+Insertion can be:
+</p>
+
+<ul>
+<li>At beginning</li>
+<li>At end</li>
+<li>At specific position</li>
+</ul>
+
+<p>
+We must update both prev and next pointers.
+</p>
+
+</div>
+
+<div class="theory-card" id="dll-delete">
+<h4>2.3.2 Delete Operation</h4>
+
+<p>
+Steps:
+</p>
+
+<ol>
+<li>Find node</li>
+<li>Update previous.next</li>
+<li>Update next.prev</li>
+</ol>
+
+<p>
+Deletion is easier compared to singly linked list.
+</p>
+
+</div>
+
+<div class="theory-card" id="dll-traversal">
+<h4>2.3.3 Traversal</h4>
+
+<p>
+Traversal in Doubly Linked List can be done in two ways:
+</p>
+
+<h5>Forward Traversal</h5>
+<pre>
+temp = head
+while temp:
+    print(temp.data)
+    temp = temp.next
+</pre>
+
+<h5>Backward Traversal</h5>
+<pre>
+temp = last_node
+while temp:
+    print(temp.data)
+    temp = temp.prev
+</pre>
+
+<p>
+Bidirectional traversal is the main advantage of DLL.
+</p>
+
+<img src="https://www.programiz.com/sites/tutorial2program/files/dll-deletion-mid-1.png" class="content-image">
+
+</div>
+
+<div class="theory-card" id="dll-python">
+<h4>2.4 Python Implementation</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea readonly>
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.prev = None
+        self.next = None
+
+
+class DoublyLinkedList:
+    def __init__(self):
+        self.head = None
+
+    def insert(self, data):
+        new_node = Node(data)
+
+        if not self.head:
+            self.head = new_node
+            return
+
+        temp = self.head
+        while temp.next:
+            temp = temp.next
+
+        temp.next = new_node
+        new_node.prev = temp
+
+    def display_forward(self):
+        temp = self.head
+        while temp:
+            print(temp.data, end=" ⇄ ")
+            temp = temp.next
+        print("None")
+
+
+# Example
+dll = DoublyLinkedList()
+dll.insert(5)
+dll.insert(15)
+dll.insert(25)
+
+dll.display_forward()
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+5 ⇄ 15 ⇄ 25 ⇄ None
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="theory-card" id="dll-complexity">
+<h4>2.5 Time Complexity</h4>
+
+<ul>
+<li>Insertion: O(n)</li>
+<li>Deletion: O(n)</li>
+<li>Search: O(n)</li>
+<li>Traversal: O(n)</li>
+</ul>
+
+<p>
+Extra memory required for prev pointer.
+</p>
+
+</div>
+
+</div>
+
+<!-- ================= Competitive Programming SECTION ================= -->
+<div class="section">
+
+<span class="badge-unit">Chapter 3</span>
+<h2 class="topic-header">Competitive Programming</h2>
+
+<!-- 3.1 INTRODUCTION -->
+<div class="theory-card" id="cp-intro">
+<h4>3.1 Introduction</h4>
+
+<p>
+Competitive Programming is the practice of solving coding problems 
+within a limited time and memory constraint.
+</p>
+
+<p>
+It mainly focuses on:
+</p>
+
+<ul>
+<li>Algorithms</li>
+<li>Data Structures</li>
+<li>Mathematics</li>
+<li>Logical Thinking</li>
+</ul>
+
+<p>
+It is widely used in coding contests and technical interviews.
+</p>
+
+<img src="https://d8it4huxumps7.cloudfront.net/uploads/images/655b2fa747169_3.jpg?d=2000x2000" class="content-image">
+
+</div>
+
+
+<!-- 3.2 WHY IMPORTANT -->
+<div class="theory-card" id="cp-importance">
+<h4>3.2 Why is Competitive Programming Important?</h4>
+
+<ul>
+<li>Improves problem-solving ability</li>
+<li>Enhances coding speed</li>
+<li>Builds strong DSA foundation</li>
+<li>Helpful for placements & interviews</li>
+<li>Improves analytical thinking</li>
+</ul>
+
+<p>
+Many top companies evaluate candidates based on 
+competitive programming skills.
+</p>
+
+</div>
+
+
+<!-- 3.3 STRATEGY -->
+<div class="theory-card" id="cp-strategy">
+<h4>3.3 Strategy to Improve</h4>
+
+<p>
+Follow these steps to improve:
+</p>
+
+<ol>
+<li>Learn basic data structures</li>
+<li>Understand time & space complexity</li>
+<li>Practice easy problems first</li>
+<li>Gradually move to medium & hard</li>
+<li>Participate in contests regularly</li>
+</ol>
+
+<p>
+Consistency is the key to improvement.
+</p>
+
+</div>
+
+
+<!-- 3.4 EXAMPLE PROBLEM -->
+<div class="theory-card" id="cp-example">
+<h4>3.4 Example Problem</h4>
+
+<p><strong>Problem:</strong> Reverse a Linked List</p>
+
+<p>
+Given the head of a singly linked list, reverse the list.
+</p>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea readonly>
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+def reverse_list(head):
+    prev = None
+    current = head
+
+    while current:
+        next_node = current.next
+        current.next = prev
+        prev = current
+        current = next_node
+
+    return prev
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Concept Explanation</div>
+<div class="console">
+We reverse pointers one by one.
+
+Step 1: Store next node
+Step 2: Reverse link
+Step 3: Move forward
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+</div>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- 3.5 TIPS -->
+<div class="theory-card" id="cp-tips">
+<h4>3.5 Tips for Beginners</h4>
+
+<ul>
+<li>Start with arrays and strings</li>
+<li>Master recursion</li>
+<li>Practice daily (at least 1 problem)</li>
+<li>Learn from editorials</li>
+<li>Revise important concepts regularly</li>
+</ul>
+
+<p>
+Avoid copying solutions. Try solving on your own first.
+</p>
+
+<p>
+Focus on understanding patterns rather than memorizing code.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<footer class="main-footer">
+
+  <div class="footer-container">
+
+    <div class="footer-left">
+      <h3>ANURAG UNIVERSITY</h3>
+      <p>Department of Computer Science & Engineering</p>
+      <p>Data Structures – UNIT V</p>
+    </div>
+
+    <div class="footer-center">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#cll-intro">Circular Linked List</a></li>
+        <li><a href="#dll-intro">Doubly Linked List</a></li>
+        <li><a href="#cp-intro">Competitive Programming</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-right">
+      <h4>Contact</h4>
+      <p>Email: cse@anurag.edu.in</p>
+      <p>Hyderabad, Telangana</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Anurag University | All Rights Reserved
+  </div>
+
+</footer>
+
+
+<script>
+
+function toggleSidebar(){
+  const sidebar = document.querySelector(".sidebar");
+  if(sidebar){
+    sidebar.classList.toggle("active");
+  }
+}
+
+/* Active Highlight */
+const sections=document.querySelectorAll(".theory-card");
+const navLinks=document.querySelectorAll(".sidebar a");
+
+window.addEventListener("scroll",()=>{
+  let current="";
+  sections.forEach(section=>{
+    const top=section.offsetTop-150;
+    if(window.scrollY>=top){
+      current=section.getAttribute("id");
+    }
+  });
+  navLinks.forEach(link=>{
+    link.classList.remove("active");
+    if(link.getAttribute("href")==="#"+current){
+      link.classList.add("active");
+    }
+  });
+});
+
+document.querySelectorAll('.sidebar a').forEach(anchor => {
+  anchor.addEventListener('click', function(e){
+    e.preventDefault();
+
+    const target = document.querySelector(this.getAttribute('href'));
+
+    if(target){
+      window.scrollTo({
+        top: target.offsetTop - 120,
+        behavior: "smooth"
+      });
+    }
+
+    // close sidebar on mobile
+    document.querySelector(".sidebar").classList.remove("active");
+  });
+});
+
+</script>
+
+</body>
+</html>
+>>>>>>> b1b26ef39d808d5c748be1c3aff4dc092cc51701

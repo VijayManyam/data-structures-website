@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1213,3 +1214,1220 @@ window.addEventListener("scroll", function() {
 </script>
 
 </html>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UNIT IV – Circular Queue & Linked List</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Fira+Code&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --accent:#00e5ff;
+  --bg1:#0f172a;
+  --card:#1e293b;
+  --code-bg:#0b1120;
+}
+
+/* ===== BODY ===== */
+body{
+  margin:0;
+  font-family:'Outfit',sans-serif;
+  background:linear-gradient(135deg,var(--bg1),#111827);
+  color:#f1f5f9;
+  padding-top:110px;
+}
+
+/* ===== NAVBAR FIXED ===== */
+.main-navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:110px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 5%;
+  background:#0f172a;
+  box-shadow:0 5px 25px rgba(0,229,255,0.15);
+  z-index:3000;
+  box-sizing:border-box;
+}
+
+/* REMOVE max-width + overflow */
+.logo-container{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.logo-container img{
+  height:75px;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.logo-container img:hover{
+  box-shadow:0 0 25px rgba(0,229,255,0.6);
+}
+
+.logo-text{
+  font-size:18px;
+  font-weight:700;
+  color:var(--accent);
+}
+
+img{
+  max-width:100%;
+  height:auto;
+}
+
+/* KEEP NAV LINKS ALWAYS VISIBLE */
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:20px;
+  margin:0;
+  padding:0;
+}
+
+.nav-links li{
+  list-style:none;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:white;
+  padding:8px 18px;
+  border-radius:6px;
+  transition:0.3s;
+  font-weight:600;
+  white-space:nowrap;   /* Prevent wrapping */
+}
+
+.nav-links a:hover{
+  background:var(--accent);
+  color:black;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  position:fixed;
+  top:120px;
+  left:0;
+  width:280px;
+  height:calc(100vh - 120px);
+  max-height: calc(100vh - 120px);  
+  background:#111827;
+  padding:2rem 1.5rem;
+  overflow-y:auto;
+  border-right:1px solid rgba(0,229,255,.2);
+  box-sizing:border-box;
+  z-index: 1000;
+}
+
+.sidebar .main-topic{
+  font-weight:700;
+  margin:15px 0 8px;
+}
+
+.sidebar a{
+  display:block;
+  padding:8px 12px;
+  text-decoration:none;
+  color:#cbd5e1;
+  border-radius:6px;
+  font-size:14px;
+}
+
+.sidebar a.level-2{
+  padding-left:20px;
+  font-size:14px;
+}
+
+.sidebar a.level-3{
+  padding-left:40px;
+  font-size:13px;
+  opacity:0.85;
+}
+
+.sidebar a:hover{
+  background:rgba(0,229,255,.15);
+  color:var(--accent);
+}
+
+/* Active Sidebar Link */
+.sidebar a.active{
+  background: rgba(0,229,255,0.25);
+  color: var(--accent);
+  font-weight:600;
+  border-left:4px solid var(--accent);
+}
+
+
+/* ===== MAIN CONTENT ===== */
+.main-content{
+  margin-left:300px;
+  padding:3rem;
+}
+
+.section{
+  background:var(--card);
+  padding:50px;
+  border-radius:20px;
+  margin-bottom:80px;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+  scroll-margin-top:120px;
+}
+
+.topic-header{
+  font-size:2rem;
+  font-weight:800;
+  border-left:6px solid var(--accent);
+  padding-left:15px;
+}
+
+.badge-unit{
+  background:var(--accent);
+  color:#000;
+  padding:6px 20px;
+  border-radius:30px;
+  font-weight:700;
+  display:inline-block;
+  margin-bottom:15px;
+}
+
+/* ===== THEORY CARD ===== */
+.theory-card{
+  background:#0f172a;
+  padding:25px;
+  margin:30px 0;
+  border-radius:15px;
+  border-left:4px solid var(--accent);
+  scroll-margin-top:120px;
+}
+
+/* ===== IMAGE STYLING ===== */
+.content-image{
+    width:60%;
+    max-width:650px;
+    display:block;
+    margin:30px auto;
+    border-radius:18px;
+    padding:10px; /* Adds spacing for glow */
+    background:rgba(0,229,255,0.05); /* Soft neon background */
+    box-shadow:0 10px 30px rgba(0,229,255,0.15);
+    transition:0.3s ease;
+}
+
+.content-image:hover{
+    box-shadow:0 0 35px rgba(0,229,255,0.6);
+    transform:scale(1.02);
+}
+
+/* ===== CODE BLOCK ===== */
+.ide-shell{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  margin-top:20px;
+}
+
+.code-block{
+  background:var(--code-bg);
+  padding:20px;
+  border-radius:15px;
+}
+
+textarea{
+  width:100%;
+  min-height:220px;
+  background:transparent;
+  color:#34d399;
+  font-family:'Fira Code',monospace;
+  border:none;
+  resize:none;
+  outline:none;
+}
+
+.output-block{
+  background:#111827;
+  padding:20px;
+  border-radius:15px;
+  border-left:4px solid var(--accent);
+}
+
+.output-title{
+  color:var(--accent);
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.console{
+  font-family:'Fira Code',monospace;
+  color:#00ff88;
+  white-space:pre-line;
+}
+
+/* ===== FOOTER ===== */
+/* ===== PROFESSIONAL FOOTER ===== */
+footer{
+  background:#0f172a;
+  border-top:2px solid var(--accent);
+  padding:40px 15%;
+  margin-top:100px;
+  position:relative;
+  z-index:2000;   /* Prevent sidebar overlap */
+}
+
+.footer-container{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:40px;
+}
+
+.footer-left h3{
+  color:var(--accent);
+  margin-bottom:10px;
+}
+
+.footer-left p{
+  color:#cbd5e1;
+  margin:6px 0;
+  font-size:14px;
+}
+
+.footer-right h4{
+  color:white;
+  margin-bottom:10px;
+}
+
+.footer-right a{
+  display:block;
+  text-decoration:none;
+  color:#cbd5e1;
+  margin:6px 0;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.footer-right a:hover{
+  color:var(--accent);
+}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:40px;
+  padding-top:20px;
+  border-top:1px solid rgba(0,229,255,0.2);
+  font-size:13px;
+  color:#94a3b8;
+}
+
+/* ===== MOBILE FOOTER ===== */
+@media(max-width:992px){
+  .footer-container{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+}
+
+
+
+.menu-toggle{
+    display:none;
+    font-size:26px;
+    color:white;
+    cursor:pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:992px){
+
+  .main-navbar{
+      height:70px;
+      padding:0 15px;
+  }
+
+  body{
+      padding-top:70px;
+  }
+
+  .logo-container img{
+      height:45px;
+  }
+
+  .logo-text{
+      display:none;
+  }
+
+  .nav-links{
+      display:none;
+  }
+
+  .menu-toggle{
+      display:block;
+  }
+
+  .content-image{
+        width:90%;
+  }
+
+  .sidebar{
+      left:-280px;
+      top:70px;
+      height:calc(100vh - 70px);
+  }
+
+  .sidebar.active{
+      left:0;
+  }
+
+  .main-content{
+      margin-left:0;
+      padding:1.5rem;
+  }
+
+  .ide-shell{
+      grid-template-columns:1fr;
+  }
+
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="main-navbar">
+  <div class="logo-container">
+    <a href="index.html">
+      <img src="https://play-lh.googleusercontent.com/Hx0mvInDf5ipoPm-MYbeBidHDJgxs4Q6fa_bikOYT0rhySHn72CaZHGLRTWBkS_AIZ0=w240-h480-rw" alt="Logo">
+    </a>
+    <span class="logo-text">ANURAG UNIVERSITY — DATA STRUCTURES</span>
+  </div>
+
+  <div class="menu-toggle" onclick="toggleSidebar()">☰</div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+  </ul>
+</nav>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+
+  <div class="main-topic">UNIT IV</div>
+
+  <!-- ================= CHAPTER 1 ================= -->
+  <div class="main-topic">Chapter 1 – Circular Queue</div>
+
+  <a href="#cq-intro" class="level-2">1.1 Introduction</a>
+  <a href="#cq-need" class="level-2">1.2 Why Circular Queue?</a>
+  <a href="#cq-working" class="level-2">1.3 Working Principle</a>
+  <a href="#cq-operations" class="level-2">1.4 Operations</a>
+  <a href="#cq-enqueue" class="level-3">1.4.1 Enqueue</a>
+  <a href="#cq-dequeue" class="level-3">1.4.2 Dequeue</a>
+  <a href="#cq-full" class="level-3">1.4.3 Full Condition</a>
+  <a href="#cq-empty" class="level-3">1.4.4 Empty Condition</a>
+  <a href="#cq-python" class="level-2">1.5 Python Implementation</a>
+  <a href="#cq-applications" class="level-2">1.6 Applications</a>
+  <a href="#cq-advantages" class="level-2">1.7 Advantages</a>
+
+  <!-- ================= CHAPTER 2 ================= -->
+  <div class="main-topic">Chapter 2 – Singly Linked List</div>
+
+  <a href="#sll-intro" class="level-2">2.1 Introduction</a>
+  <a href="#sll-structure" class="level-2">2.2 Node Structure</a>
+  <a href="#sll-operations" class="level-2">2.3 Operations</a>
+  <a href="#sll-node" class="level-3">Node Creation</a>
+  <a href="#sll-insert" class="level-3">2.3.1 Insert</a>
+  <a href="#sll-delete" class="level-3">2.3.2 Delete</a>
+  <a href="#sll-search" class="level-3">2.3.3 Search</a>
+  <a href="#sll-display" class="level-3">2.3.4 Display</a>
+  <a href="#sll-stack" class="level-2">2.4 Stack using Linked List</a>
+  <a href="#sll-python" class="level-2">2.5 Python Implementation</a>
+  <a href="#sll-queue" class="level-2">2.6 Queue using Linked List</a>
+  <a href="#sll-advantages" class="level-2">2.7 Advantages</a>
+
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main-content">
+
+<div class="section">
+
+<span class="badge-unit">Chapter 1</span>
+<h2 class="topic-header">Circular Queue</h2>
+
+
+<!-- 1.1 INTRODUCTION -->
+<div class="theory-card" id="cq-intro">
+<h4>1.1 Introduction</h4>
+
+<p>
+A <strong>Circular Queue</strong> is a linear data structure 
+that follows FIFO (First In First Out) principle.
+</p>
+
+<p>
+Unlike a normal queue, the last position is connected 
+back to the first position to form a circle.
+</p>
+
+<p>
+This avoids memory wastage.
+</p>
+
+<img src="https://media.geeksforgeeks.org/wp-content/uploads/Circular-queue.png" class="content-image">
+
+</div>
+
+<!-- 1.2 WHY CIRCULAR QUEUE -->
+<div class="theory-card" id="cq-need">
+<h4>1.2 Why Circular Queue?</h4>
+
+<p>
+In a normal queue (array implementation):
+</p>
+
+<ul>
+<li>After some deletions, empty spaces are created.</li>
+<li>Those spaces cannot be reused.</li>
+<li>This leads to memory wastage.</li>
+</ul>
+
+<p>
+Circular Queue solves this by reusing empty spaces.
+</p>
+
+</div>
+
+<!-- 1.3 WORKING PRINCIPLE -->
+<div class="theory-card" id="cq-working">
+<h4>1.3 Working Principle</h4>
+
+<p>
+Circular Queue uses two pointers:
+</p>
+
+<ul>
+<li><strong>Front</strong> – points to first element</li>
+<li><strong>Rear</strong> – points to last element</li>
+</ul>
+
+<p>
+When rear reaches the end, it moves to beginning:
+</p>
+
+<pre>
+rear = (rear + 1) % size
+</pre>
+
+<p>
+This creates circular movement.
+</p>
+
+</div>
+
+<!-- 1.4 OPERATIONS -->
+<div class="theory-card" id="cq-operations">
+<h4>1.4 Operations</h4>
+
+<ul>
+<li>Enqueue (Insert)</li>
+<li>Dequeue (Delete)</li>
+<li>Check Full</li>
+<li>Check Empty</li>
+<li>Display</li>
+</ul>
+
+<img src="https://media.geeksforgeeks.org/wp-content/uploads/Circular-queue_1.png" class="content-image">
+
+</div>
+
+<!-- 1.4.1 ENQUEUE -->
+<div class="theory-card" id="cq-enqueue">
+<h4>1.4.1 Enqueue Operation</h4>
+
+<p>
+Steps:
+</p>
+
+<ol>
+<li>Check if queue is full</li>
+<li>If empty, set front = rear = 0</li>
+<li>Else update rear using modulo formula</li>
+<li>Insert element</li>
+</ol>
+
+</div>
+
+<!-- 1.4.2 DEQUEUE -->
+<div class="theory-card" id="cq-dequeue">
+<h4>1.4.2 Dequeue Operation</h4>
+
+<p>
+Steps:
+</p>
+
+<ol>
+<li>Check if queue is empty</li>
+<li>Remove element at front</li>
+<li>If single element → reset queue</li>
+<li>Else update front using modulo</li>
+</ol>
+
+</div>
+
+<!-- 1.4.3 FULL CONDITION -->
+<div class="theory-card" id="cq-full">
+<h4>1.4.3 Full Condition</h4>
+
+<p>
+Queue is full when:
+</p>
+
+<pre>
+(front == (rear + 1) % size)
+</pre>
+
+</div>
+
+<!-- 1.4.4 EMPTY CONDITION -->
+<div class="theory-card" id="cq-empty">
+<h4>1.4.4 Empty Condition</h4>
+
+<p>
+Queue is empty when:
+</p>
+
+<pre>
+front == -1
+</pre>
+
+</div>
+
+<!-- 1.5 PYTHON IMPLEMENTATION -->
+<div class="theory-card" id="cq-python">
+<h4>1.5 Python Implementation</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea readonly>
+class CircularQueue:
+
+    def __init__(self, size):
+        self.size = size
+        self.queue = [None] * size
+        self.front = -1
+        self.rear = -1
+
+    def enqueue(self, value):
+        if (self.rear + 1) % self.size == self.front:
+            print("Queue is Full")
+            return
+
+        if self.front == -1:
+            self.front = self.rear = 0
+        else:
+            self.rear = (self.rear + 1) % self.size
+
+        self.queue[self.rear] = value
+        print(value, "Inserted")
+
+    def dequeue(self):
+        if self.front == -1:
+            print("Queue is Empty")
+            return
+
+        removed = self.queue[self.front]
+
+        if self.front == self.rear:
+            self.front = self.rear = -1
+        else:
+            self.front = (self.front + 1) % self.size
+
+        print(removed, "Removed")
+
+    def display(self):
+        if self.front == -1:
+            print("Queue is Empty")
+            return
+
+        i = self.front
+        while True:
+            print(self.queue[i], end=" ")
+            if i == self.rear:
+                break
+            i = (i + 1) % self.size
+        print()
+
+
+# Example
+cq = CircularQueue(5)
+cq.enqueue(10)
+cq.enqueue(20)
+cq.enqueue(30)
+cq.display()
+cq.dequeue()
+cq.display()
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+10 Inserted
+20 Inserted
+30 Inserted
+10 20 30
+10 Removed
+20 30
+</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- 1.6 APPLICATIONS -->
+<div class="theory-card" id="cq-applications">
+<h4>1.6 Applications</h4>
+
+<ul>
+<li>CPU Scheduling</li>
+<li>Round Robin Scheduling</li>
+<li>Traffic control systems</li>
+<li>Keyboard buffering</li>
+<li>Streaming data</li>
+</ul>
+
+</div>
+
+<!-- 1.7 ADVANTAGES -->
+<div class="theory-card" id="cq-advantages">
+<h4>1.7 Advantages</h4>
+
+<ul>
+<li>Efficient memory usage</li>
+<li>No memory wastage</li>
+<li>Simple implementation</li>
+<li>Faster operations</li>
+</ul>
+
+</div>
+
+</div>
+
+<!-- ================= CHAPTER 2 SECTION ================= -->
+
+
+<div class="section"> 
+
+<span class="badge-unit">Chapter 2</span>
+<h2 class="topic-header">Singly Linked List</h2>
+
+<!-- 2.1 INTRODUCTION -->
+<div class="theory-card" id="sll-intro">
+<h4>2.1 Introduction</h4>
+
+<p>
+A <strong>Singly Linked List</strong> is a linear data structure 
+where elements are stored in nodes.
+</p>
+
+<p>Each node contains:</p>
+
+<ul>
+<li><strong>Data</strong></li>
+<li><strong>Next Pointer</strong> (address of next node)</li>
+</ul>
+
+<p>
+Unlike arrays, linked lists use dynamic memory allocation.
+</p>
+
+<img src="https://miro.medium.com/max/953/1*DnMUy7SEP31IRXq1zbMwWA.png" class="content-image">
+
+</div>
+
+<!-- 2.2 STRUCTURE -->
+<div class="theory-card" id="sll-structure">
+<h4>2.2 Structure of Node</h4>
+
+<pre>
+| DATA | NEXT |
+</pre>
+
+<p>The last node points to NULL.</p>
+
+<img src="https://tse4.mm.bing.net/th/id/OIP.txswQgiiTkOztOq5aMdJHgHaD4?cb=defcachec2&rs=1&pid=ImgDetMain&o=7&rm=3" class="content-image">
+
+</div>
+
+<!-- 2.3 WHY LINKED LIST -->
+<div class="theory-card" id="sll-operations">
+<h4>2.3 Operations</h4>
+
+<ul>
+<li>Create</li>
+<li>Insert</li>
+<li>Delete</li>
+<li>Search</li>
+<li>Display</li>
+</ul>
+</div>
+
+<!-- 2.3.1 CREATE NODE -->
+<div class="theory-card" id="sll-node">
+<h4>Creating a Node (Python)</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea readonly>
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Explanation</div>
+<div class="console">
+Node contains:
+- data
+- next pointer
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="theory-card" id="sll-insert">
+<h4>2.3.1 Insert Operation</h4>
+
+<p>Insertion can be performed in three ways:</p>
+
+<ul>
+<li><strong>Insert at Beginning</strong></li>
+<li><strong>Insert at End</strong></li>
+<li><strong>Insert at Specific Position</strong></li>
+</ul>
+
+<h5>Insert at Beginning (Python Logic)</h5>
+
+<pre>
+new_node.next = head
+head = new_node
+</pre>
+
+<h5>Insert at End (Python Logic)</h5>
+
+<pre>
+Traverse till last node
+last.next = new_node
+</pre>
+
+<p>
+Insertion in linked list is efficient because we only change pointers.
+</p>
+
+</div>
+
+<div class="theory-card" id="sll-delete">
+<h4>2.3.2 Delete Operation</h4>
+
+<p>Deletion can be done in two ways:</p>
+
+<ul>
+<li>Delete from Beginning</li>
+<li>Delete Specific Value</li>
+</ul>
+
+<h5>Delete from Beginning</h5>
+
+<pre>
+head = head.next
+</pre>
+
+<h5>Delete Specific Value</h5>
+
+<pre>
+Find previous node
+previous.next = current.next
+</pre>
+
+<p>
+We adjust the pointers carefully to avoid losing the list.
+</p>
+
+</div>
+
+<div class="theory-card" id="sll-search">
+<h4>2.3.3 Search Operation</h4>
+
+<p>
+To search an element in linked list:
+</p>
+
+<ol>
+<li>Start from head</li>
+<li>Traverse node by node</li>
+<li>Compare data</li>
+<li>If match → Element Found</li>
+</ol>
+
+<p>
+Time Complexity: O(n)
+</p>
+
+</div>
+
+<div class="theory-card" id="sll-display">
+<h4>2.3.4 Display Operation</h4>
+
+<p>
+Display means printing all elements of linked list.
+</p>
+
+<pre>
+temp = head
+while temp:
+    print(temp.data)
+    temp = temp.next
+</pre>
+
+<p>
+Traversal continues until temp becomes None.
+</p>
+
+</div>
+
+<div class="theory-card" id="sll-stack">
+<h4>2.4 Stack using Linked List</h4>
+
+<p>
+Stack can also be implemented using linked list.
+</p>
+
+<ul>
+<li>Push → Insert at beginning</li>
+<li>Pop → Delete from beginning</li>
+</ul>
+
+<p>
+This removes size limitation of array stack.
+</p>
+
+<pre>
+Push:
+new_node.next = head
+head = new_node
+
+Pop:
+head = head.next
+</pre>
+
+<p>
+No overflow unless memory is full.
+</p>
+
+</div>
+
+<!-- 2.5 COMPLETE IMPLEMENTATION -->
+<div class="theory-card" id="sll-python">
+<h4>2.5 Complete Python Implementation</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea readonly>
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class SinglyLinkedList:
+    def __init__(self):
+        self.head = None
+
+    def insert_at_end(self, data):
+        new_node = Node(data)
+
+        if not self.head:
+            self.head = new_node
+            return
+
+        temp = self.head
+        while temp.next:
+            temp = temp.next
+
+        temp.next = new_node
+
+    def delete(self, key):
+        temp = self.head
+
+        if temp and temp.data == key:
+            self.head = temp.next
+            return
+
+        prev = None
+        while temp and temp.data != key:
+            prev = temp
+            temp = temp.next
+
+        if temp:
+            prev.next = temp.next
+
+    def display(self):
+        temp = self.head
+        while temp:
+            print(temp.data, end=" -> ")
+            temp = temp.next
+        print("None")
+
+
+# Example Usage
+sll = SinglyLinkedList()
+sll.insert_at_end(10)
+sll.insert_at_end(20)
+sll.insert_at_end(30)
+
+sll.display()
+
+sll.delete(20)
+
+sll.display()
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+10 -> 20 -> 30 -> None
+10 -> 30 -> None
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- 2.6 Queue using Linked List-->
+<div class="theory-card" id="sll-queue">
+<h4>2.6 Queue using Linked List (Python Implementation)</h4>
+
+<p>
+Queue follows <strong>FIFO (First In First Out)</strong> principle.
+Insertion happens at <strong>Rear</strong> and deletion happens at <strong>Front</strong>.
+</p>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea readonly>
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class QueueLinkedList:
+    def __init__(self):
+        self.front = None
+        self.rear = None
+
+    def enqueue(self, data):
+        new_node = Node(data)
+
+        if self.rear is None:
+            self.front = self.rear = new_node
+            return
+
+        self.rear.next = new_node
+        self.rear = new_node
+
+    def dequeue(self):
+        if self.front is None:
+            print("Queue is Empty")
+            return
+
+        removed = self.front.data
+        self.front = self.front.next
+
+        if self.front is None:
+            self.rear = None
+
+        print("Removed:", removed)
+
+    def display(self):
+        temp = self.front
+        while temp:
+            print(temp.data, end=" -> ")
+            temp = temp.next
+        print("None")
+
+
+# Example Usage
+q = QueueLinkedList()
+
+q.enqueue(10)
+q.enqueue(20)
+q.enqueue(30)
+
+q.display()
+
+q.dequeue()
+
+q.display()
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+10 -> 20 -> 30 -> None
+Removed: 10
+20 -> 30 -> None
+</div>
+</div>
+
+</div>
+
+<p>
+In Linked List Queue, there is no fixed size limit.
+Overflow happens only when memory is full.
+</p>
+
+</div>
+
+
+<!-- 2.7 ADVANTAGES -->
+<div class="theory-card" id="sll-advantages">
+<h4>2.7 Advantages</h4>
+
+<ul>
+<li>Dynamic size</li>
+<li>Efficient insertion and deletion</li>
+<li>No memory wastage</li>
+<li>Flexible structure</li>
+</ul>
+</div>
+
+<!-- 2.8 DISADVANTAGES -->
+<div class="theory-card" id="sll-disadvantages">
+<h4>2.8 Disadvantages</h4>
+
+<ul>
+<li>No random access</li>
+<li>Extra memory for pointer</li>
+<li>Traversal is slower than array</li>
+</ul>
+</div>
+
+</div>
+</div>
+
+
+<!-- ===== FOOTER ===== -->
+<!-- ===== PROFESSIONAL FOOTER ===== -->
+<footer>
+
+  <div class="footer-container">
+
+    <div class="footer-left">
+      <h3>ANURAG UNIVERSITY</h3>
+      <p>Department of Computer Science & Engineering</p>
+      <p>Data Structures – UNIT IV</p>
+    </div>
+
+    <div class="footer-right">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="#cq-intro">Circular Queue</a>
+      <a href="#sll-intro">Singly Linked List</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Anurag University | All Rights Reserved
+  </div>
+
+</footer>
+
+
+</body>
+
+<script>
+/* ================= SIDEBAR TOGGLE ================= */
+function toggleSidebar(){
+    document.querySelector(".sidebar").classList.toggle("active");
+}
+
+
+/* ================= SMOOTH SCROLL ================= */
+document.querySelectorAll('.sidebar a').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        const targetId = this.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+
+        if(targetSection){
+            window.scrollTo({
+                top: targetSection.offsetTop - 130,
+                behavior: "smooth"
+            });
+        }
+
+        // Auto close sidebar on mobile
+        document.querySelector(".sidebar").classList.remove("active");
+    });
+});
+
+
+/* ================= ACTIVE LINK ON SCROLL ================= */
+const sections = document.querySelectorAll(".theory-card");
+const navLinks = document.querySelectorAll(".sidebar a");
+
+window.addEventListener("scroll", function() {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 150;
+        const sectionHeight = section.clientHeight;
+
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+
+    });
+
+    navLinks.forEach(link => {
+        link.classList.remove("active");
+
+        if(link.getAttribute("href") === "#" + current){
+            link.classList.add("active");
+        }
+    });
+
+});
+</script>
+
+</html>
+>>>>>>> b1b26ef39d808d5c748be1c3aff4dc092cc51701

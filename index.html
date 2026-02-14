@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -478,3 +479,485 @@ window.addEventListener("scroll", () => {
 
 </body>
 </html>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Structures | Course Index</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg-dark:#0f0f1a;
+    --bg-accent:#00f2ff;
+    --card-bg:#151528;
+    --text-light:#ffffff;
+    --text-muted:#b0b0c3;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:linear-gradient(135deg,#0f0f1a,#1a1a40);
+    color:var(--text-light);
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 8%;
+    background:#12122b;
+    box-shadow:0 0 15px rgba(0,242,255,0.2);
+    z-index:1000;
+}
+
+.logo-container{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo-container img{
+    height:80px;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+.logo-container img:hover{
+    box-shadow:0 0 10px var(--bg-accent);
+}
+
+.logo-text{
+    font-weight:700;
+    font-size:18px;
+    color:var(--bg-accent);
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    padding:6px 12px;
+    border-radius:6px;
+    font-size:14px;
+    transition:0.3s;
+}
+
+nav ul li a.active,
+nav ul li a:hover{
+    background:var(--bg-accent);
+    color:#000;
+    box-shadow:0 0 10px var(--bg-accent);
+}
+
+/* Fix scroll for navbar */
+section{
+    scroll-margin-top:100px;
+}
+
+/* ================= HERO ================= */
+
+.hero-section{
+    padding:130px 8% 60px;
+}
+
+.hero-subtitle{
+    color:var(--bg-accent);
+    font-size:1rem;
+    margin-bottom:10px;
+}
+
+.hero-title{
+    font-size:clamp(36px,5vw,56px);
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+.hero-description{
+    max-width:650px;
+    color:var(--text-muted);
+    font-size:1.1rem;
+}
+
+/* ===== Typing Effect ===== */
+
+.typing{
+    border-right:3px solid var(--bg-accent);
+    white-space:nowrap;
+    overflow:hidden;
+    display:inline-block;
+    animation:blink 0.7s infinite;
+}
+
+@keyframes blink{
+    0%{ border-color:var(--bg-accent); }
+    50%{ border-color:transparent; }
+    100%{ border-color:var(--bg-accent); }
+}
+
+
+/* ================= GRID ================= */
+
+.unit-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+    gap:40px;
+    padding:0 8% 100px;
+}
+
+/* BIGGER CARDS */
+.unit-card{
+    background:var(--card-bg);
+    border-radius:22px;
+    padding:40px;
+    position:relative;
+    text-decoration:none;
+    color:var(--text-light);
+    border:1px solid rgba(0,242,255,0.1);
+    transition:0.3s ease;
+    min-height:300px;
+}
+
+.unit-card:hover{
+    transform:translateY(-10px);
+    border-color:var(--bg-accent);
+    box-shadow:0 0 20px rgba(0,242,255,0.3);
+}
+
+.unit-number{
+    position:absolute;
+    top:20px;
+    right:25px;
+    font-size:5rem;
+    font-weight:800;
+    color:rgba(0,242,255,0.06);
+}
+
+.unit-badge{
+    display:inline-block;
+    padding:8px 16px;
+    border-radius:50px;
+    background:rgba(0,242,255,0.1);
+    color:var(--bg-accent);
+    font-size:0.8rem;
+    margin-bottom:18px;
+}
+
+.unit-title{
+    font-size:1.6rem;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.unit-desc{
+    font-size:1rem;
+    color:var(--text-muted);
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+.explore-btn{
+    display:inline-block;
+    padding:10px 20px;
+    border-radius:8px;
+    border:1px solid var(--bg-accent);
+    color:var(--bg-accent);
+    font-size:0.9rem;
+    transition:0.3s;
+}
+
+.unit-card:hover .explore-btn{
+    background:var(--bg-accent);
+    color:#000;
+}
+
+/* ================= FOOTER ================= */
+
+/* ================= PROFESSIONAL FOOTER ================= */
+
+.main-footer{
+    background:#12122b;
+    border-top:1px solid rgba(0,242,255,0.2);
+    padding:60px 8% 30px;
+    margin-top:80px;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:40px;
+    margin-bottom:40px;
+}
+
+.footer-col h3{
+    color:var(--bg-accent);
+    margin-bottom:15px;
+}
+
+.footer-col h4{
+    margin-bottom:15px;
+    color:white;
+}
+
+.footer-col p{
+    color:var(--text-muted);
+    margin:6px 0;
+    font-size:0.9rem;
+}
+
+.footer-col a{
+    display:block;
+    text-decoration:none;
+    color:var(--text-muted);
+    margin:6px 0;
+    font-size:0.9rem;
+    transition:0.3s;
+}
+
+.footer-col a:hover{
+    color:var(--bg-accent);
+    padding-left:6px;
+}
+
+.footer-bottom{
+    text-align:center;
+    padding-top:20px;
+    border-top:1px solid rgba(0,242,255,0.15);
+    color:var(--text-muted);
+    font-size:0.85rem;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+    nav{
+        flex-direction:column;
+        gap:8px;
+    }
+    nav ul{
+        flex-direction:column;
+        gap:8px;
+    }
+    .unit-grid{
+        gap:25px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo-container">
+        <a href="#home">
+            <img src="https://play-lh.googleusercontent.com/Hx0mvInDf5ipoPm-MYbeBidHDJgxs4Q6fa_bikOYT0rhySHn72CaZHGLRTWBkS_AIZ0=w240-h480-rw">
+        </a>
+        <div class="logo-text">DATA STRUCTURES</div>
+    </div>
+
+    <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#units">Units</a></li>
+        <li><a href="#footer">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero-section">
+    <div class="hero-subtitle">B.Tech I Year II Semester</div>
+    <h1 class="hero-title">
+        <span class="typing"></span>
+    </h1>
+    <p class="hero-description">
+        Master programming fundamentals from Structures and Pointers to Linked Lists, Stacks and Queues.
+    </p>
+</section>
+
+<!-- UNITS -->
+<section id="units" class="unit-grid">
+
+    <a href="unit1.html" class="unit-card">
+        <div class="unit-number">01</div>
+        <div class="unit-badge">Unit I</div>
+        <div class="unit-title">Structures & Unions</div>
+        <div class="unit-desc">
+            Definition, nested structures, arrays, unions and enumerated data types.
+        </div>
+        <span class="explore-btn">Explore</span>
+    </a>
+
+    <a href="unit2.html" class="unit-card">
+        <div class="unit-number">02</div>
+        <div class="unit-badge">Unit II</div>
+        <div class="unit-title">Pointers & Memory</div>
+        <div class="unit-desc">
+            Pointer arithmetic, arrays, functions and dynamic memory allocation.
+        </div>
+        <span class="explore-btn">Explore</span>
+    </a>
+
+    <a href="unit3.html" class="unit-card">
+        <div class="unit-number">03</div>
+        <div class="unit-badge">Unit III</div>
+        <div class="unit-title">Stacks & Queues</div>
+        <div class="unit-desc">
+            Linear structures, operations and expression evaluation.
+        </div>
+        <span class="explore-btn">Explore</span>
+    </a>
+
+    <a href="unit4.html" class="unit-card">
+        <div class="unit-number">04</div>
+        <div class="unit-badge">Unit IV</div>
+        <div class="unit-title">Circular Queue & Linked Lists</div>
+        <div class="unit-desc">
+            Circular queue and singly linked lists implementation.
+        </div>
+        <span class="explore-btn">Explore</span>
+    </a>
+
+    <a href="unit5.html" class="unit-card">
+        <div class="unit-number">05</div>
+        <div class="unit-badge">Unit V</div>
+        <div class="unit-title">Circular & Doubly Linked Lists</div>
+        <div class="unit-desc">
+            Advanced linked lists and competitive programming practice.
+        </div>
+        <span class="explore-btn">Explore</span>
+    </a>
+
+</section>
+
+<!-- ================= PROFESSIONAL FOOTER ================= -->
+<footer class="main-footer">
+
+    <div class="footer-container" id="footer">
+
+        <!-- Column 1 -->
+        <div class="footer-col">
+            <h3>ANURAG UNIVERSITY</h3>
+            <p>Department of Computer Science & Engineering</p>
+            <p>Data Structures Course Portal</p>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="#home">Home</a>
+            <a href="#units">Units</a>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h4>Resources</h4>
+            <a href="#">Syllabus</a>
+            <a href="#">Lab Programs</a>
+            <a href="#">Assignments</a>
+            <a href="#">Practice Problems</a>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <p>Email: cse@anurag.edu</p>
+            <p>Phone: +91 81810 57***</p>
+            <p>Hyderabad, Telangana</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Anurag University • All Rights Reserved
+    </div>
+
+</footer>
+
+
+<script>
+
+const words = ["Data Structures", "Algorithms", "Coding Practice"];
+const typingElement = document.querySelector(".typing");
+
+let wordIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+
+function typeLoop() {
+
+    const currentWord = words[wordIndex];
+
+    if (isDeleting) {
+        typingElement.textContent = currentWord.substring(0, charIndex--);
+    } else {
+        typingElement.textContent = currentWord.substring(0, charIndex++);
+    }
+
+    let speed = isDeleting ? 60 : 120;
+
+    if (!isDeleting && charIndex === currentWord.length + 1) {
+        speed = 1500;  // Pause after typing
+        isDeleting = true;
+    }
+
+    if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        speed = 400;  // Pause before next word
+    }
+
+    setTimeout(typeLoop, speed);
+}
+
+typeLoop();
+
+
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll("nav ul li a");
+
+window.addEventListener("scroll", () => {
+    let current = "";
+
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        const sectionHeight = section.clientHeight;
+
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+    });
+
+    navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
+>>>>>>> b1b26ef39d808d5c748be1c3aff4dc092cc51701

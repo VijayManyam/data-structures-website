@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1638,3 +1639,1645 @@ and meaningful.
 
 </body>
 </html>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UNIT I – Structures | Data Structures</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Fira+Code&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --accent:#00f2ff;
+  --dark:#0f0f1a;
+  --card:#151528;
+  --code-bg:#0b1120;
+}
+
+body{
+  margin:0;
+  font-family:'Outfit',sans-serif;
+  background:linear-gradient(135deg,#0f0f1a,#1a1a40);
+  color:#fff;
+}
+html{
+  scroll-padding-top:150px;
+}
+
+/* ================= HEADER ================= */
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:#12122b;
+  border-bottom:2px solid var(--accent);
+  padding:15px 30px;
+  box-shadow:0 0 20px rgba(0,242,255,0.25);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo-area{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.logo-area img{
+  height:80px;
+  border-radius:8px;
+  transition:.3s;
+}
+
+.logo-area img:hover{
+  box-shadow:0 0 15px var(--accent);
+}
+
+.logo-title{
+  color:var(--accent);
+  font-weight:700;
+  font-size:18px;
+}
+
+.home-link{
+  text-decoration:none;
+  color:#fff;
+  padding:8px 15px;
+  border-radius:6px;
+  transition:.3s;
+}
+
+.home-link:hover{
+  background:var(--accent);
+  color:#000;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+  position:fixed;
+  top:100px; /* same as navbar height */
+  left:0;
+  width:280px;
+  bottom:0;   /* THIS IS IMPORTANT */
+  background:#12122b;
+  padding:2rem 1.5rem;
+  overflow-y:auto;
+  border-right:1px solid rgba(0,242,255,.2);
+}
+
+.sidebar .main-topic{
+  font-weight:800;
+  margin-bottom:10px;
+  color:#fff;
+}
+
+.sidebar a{
+  display:block;
+  color:#cbd5e1;
+  padding:7px 10px;
+  text-decoration:none;
+  border-radius:6px;
+  transition:.3s;
+}
+
+.sidebar a.level-2{
+  padding-left:22px;
+  font-size:.9rem;
+  opacity:.85;
+}
+
+.sidebar a:hover{
+  background:rgba(0,242,255,.15);
+  color:var(--accent);
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content{
+  margin-left:280px;
+  padding:3rem;
+}
+
+.section{
+  background:var(--card);
+  padding:60px;
+  border-radius:25px;
+  margin-bottom:90px;
+  box-shadow:0 25px 45px rgba(0,0,0,.5);
+}
+
+.topic-header{
+  font-size:2.2rem;
+  font-weight:800;
+  border-left:8px solid var(--accent);
+  padding-left:20px;
+  color:#fff;
+}
+
+.badge-unit{
+  background:var(--accent);
+  color:#000;
+  padding:8px 22px;
+  border-radius:50px;
+  font-weight:700;
+  margin-bottom:20px;
+  display:inline-block;
+  box-shadow:0 0 15px var(--accent);
+}
+
+/* ================= THEORY CARD ================= */
+.theory-card{
+  background:#1c1c35;
+  border-left:5px solid var(--accent);
+  padding:30px;
+  margin:35px 0;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+
+.theory-card h4{
+  color:var(--accent);
+}
+
+/* ================= CODE + OUTPUT ================= */
+.ide-shell{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  margin-top:20px;
+}
+
+.code-block{
+  background:var(--code-bg);
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 0 15px rgba(0,242,255,.1);
+}
+
+textarea{
+  width:100%;
+  min-height:260px;
+  background:transparent;
+  color:#34d399;
+  font-family:'Fira Code',monospace;
+  border:none;
+  resize:none;
+  outline:none;
+}
+
+.output-block{
+  background:#111827;
+  padding:20px;
+  border-radius:15px;
+  border-left:4px solid var(--accent);
+  box-shadow:0 0 20px rgba(0,242,255,.2);
+}
+
+.output-title{
+  color:var(--accent);
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.console{
+  font-family:'Fira Code',monospace;
+  color:#00ff88;
+  white-space:pre-line;
+}
+
+/* ================= IMAGES ================= */
+.content-image{
+  width: min(70%, 500px);
+  display:block;
+  margin:20px auto;
+  border-radius:12px;
+  border:2px solid rgba(0,242,255,.4);
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#12122b;
+  border-top:2px solid var(--accent);
+  padding:60px 20px;
+  margin-top:120px;
+  text-align:center;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:992px){
+  .sidebar{display:none}
+  .main-content{margin-left:0}
+  .ide-shell{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo-area">
+    <a href="index.html">
+      <img src="https://play-lh.googleusercontent.com/Hx0mvInDf5ipoPm-MYbeBidHDJgxs4Q6fa_bikOYT0rhySHn72CaZHGLRTWBkS_AIZ0=w240-h480-rw">
+    </a>
+    <div class="logo-title">ANURAG UNIVERSITY — DATA STRUCTURES</div>
+  </div>
+  <a href="index.html" class="home-link">Home</a>
+</header>
+
+<aside class="sidebar">
+<div class="main-topic">1. Structures</div>
+<a href="#s1-intro">1.1 Introduction</a>
+<a href="#s1-syntax" class="level-2">1.2 Syntax</a>
+<a href="#s1-init" class="level-2">1.3 Initialization</a>
+<a href="#s1-access" class="level-2">1.4 Accessing Members</a>
+
+<div class="main-topic mt-4">2. Nested Structures</div>
+<a href="#s2-intro">2.1 Introduction</a>
+<a href="#s2-syntax" class="level-2">2.2 Syntax</a>
+<a href="#s2-example1" class="level-2">2.3 Basic Example</a>
+<a href="#s2-example2" class="level-2">2.4 Real-Time Example</a>
+<a href="#s2-importance" class="level-2">2.5 Why We Use It</a>
+
+<div class="main-topic mt-4">3. Array of Structures</div>
+<a href="#s3-intro">3.1 Introduction</a>
+<a href="#s3-need" class="level-2">3.2 Why We Need It</a>
+<a href="#s3-syntax" class="level-2">3.3 Syntax</a>
+<a href="#s3-example" class="level-2">3.4 Example Program</a>
+<a href="#s3-compare" class="level-2">3.5 Structure vs Array of Structure</a>
+<a href="#s3-exam" class="level-2">3.6 Exam Points</a>
+
+<div class="main-topic mt-4">4. Passing Structures</div>
+<a href="#s4-intro">4.1 Introduction</a>
+<a href="#s4-byvalue" class="level-2">4.2 Passing by Value</a>
+<a href="#s4-byref" class="level-2">4.3 Passing by Reference</a>
+<a href="#s4-diff" class="level-2">4.4 Difference</a>
+<a href="#s4-exam" class="level-2">4.5 Exam Points</a>
+
+<div class="main-topic mt-4">5. Unions</div>
+<a href="#s5-intro">5.1 Introduction</a>
+<a href="#s5-syntax" class="level-2">5.2 Syntax</a>
+<a href="#s5-example" class="level-2">5.3 Example Program</a>
+<a href="#s5-diff" class="level-2">5.4 Structure vs Union</a>
+<a href="#s5-exam" class="level-2">5.5 Exam Points</a>
+
+<div class="main-topic mt-4">6. typedef</div>
+<a href="#s6-intro">6.1 Introduction</a>
+<a href="#s6-syntax" class="level-2">6.2 Syntax</a>
+<a href="#s6-structure" class="level-2">6.3 typedef with Structure</a>
+<a href="#s6-advantages" class="level-2">6.4 Advantages</a>
+<a href="#s6-exam" class="level-2">6.5 Exam Points</a>
+
+<div class="main-topic mt-4">7. Enumerated Data Types</div>
+<a href="#s7-intro">7.1 Introduction</a>
+<a href="#s7-syntax" class="level-2">7.2 Syntax</a>
+<a href="#s7-example" class="level-2">7.3 Example Program</a>
+<a href="#s7-values" class="level-2">7.4 Default Values</a>
+<a href="#s7-exam" class="level-2">7.5 Exam Points</a>
+
+</aside>
+
+
+<div class="main-content">
+
+<div class="section">
+
+<span class="badge-unit">Section 1</span>
+<h2 class="topic-header">1. Structures in C</h2>
+
+<!-- INTRO -->
+<div class="theory-card" id="s1-intro">
+<h4>1.1 Introduction</h4>
+<p>
+In real-world programming, we often need to store different types of information together.
+For example, a student has a name (string), roll number (integer), and marks (float).
+Instead of storing them separately, C provides a feature called <strong>Structure</strong>
+which groups different data types into a single unit.
+</p>
+
+<p>
+In simple words, a Structure is like a container that holds related data together.
+</p>
+
+<img src="https://logicmojo.com/assets/dist/new_pages/images/cstructure1.png" class="content-image">
+</div>
+
+<!-- SYNTAX -->
+<div class="theory-card" id="s1-syntax">
+<h4>1.2 Syntax</h4>
+<p>
+The basic syntax of a structure is shown below.
+We use the keyword <strong>struct</strong> to define it.
+</p>
+
+<div class="code-block">
+<textarea readonly>
+struct Student {
+   int roll;
+   char name[50];
+   float marks;
+};
+</textarea>
+</div>
+</div>
+
+<!-- INITIALIZATION -->
+<div class="theory-card" id="s1-init">
+<h4>1.3 Initialization</h4>
+
+<p>
+After defining a structure, we can create variables of that structure type.
+Then we assign values to its members.
+</p>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea readonly>
+#include <stdio.h>
+
+struct Student {
+   int roll;
+   char name[50];
+   float marks;
+};
+
+int main() {
+
+   struct Student s1 = {101, "Rahul", 85.5};
+
+   printf("Roll: %d\n", s1.roll);
+   printf("Name: %s\n", s1.name);
+   printf("Marks: %.1f\n", s1.marks);
+
+   return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Output</div>
+<div class="console">
+Roll: 101
+Name: Rahul
+Marks: 85.5
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ACCESS -->
+<div class="theory-card" id="s1-access">
+<h4>1.4 Accessing Members</h4>
+
+<p>
+We can access structure members using:
+</p>
+<ul>
+<li><strong>Dot operator (.)</strong> – when using normal variable</li>
+<li><strong>Arrow operator (->)</strong> – when using pointer</li>
+</ul>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea readonly>
+struct Student s1 = {200};
+struct Student *ptr = &s1;
+
+printf("Using Dot: %d\n", s1.roll);
+printf("Using Arrow: %d\n", ptr->roll);
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Output</div>
+<div class="console">
+Using Dot: 200
+Using Arrow: 200
+</div>
+</div>
+
+</div>
+<p>Clear Understanding of Accessing Members: </p>
+<img src="https://image.slidesharecdn.com/ppt3-140928235740-phpapp01/75/Programming-in-C-session-3-5-2048.jpg" class="content-image">
+</div>
+
+<!-- ================= SECTION 2 ================= -->
+<div class="section">
+
+<span class="badge-unit">Section 2</span>
+<h2 class="topic-header">2. Nested Structures</h2>
+
+<!-- 2.1 INTRODUCTION -->
+<div class="theory-card" id="s2-intro">
+<h4>2.1 Introduction</h4>
+
+<p>
+A <strong>Nested Structure</strong> means a structure inside another structure.
+</p>
+
+<p>
+In real life, some data naturally belongs inside another data.
+For example:
+</p>
+
+<ul>
+<li>A Student has Address</li>
+<li>An Employee has Salary details</li>
+<li>A Person has Date of Birth</li>
+</ul>
+
+<p>
+Instead of keeping everything separate, we logically group related data.
+This improves clarity and real-world modeling.
+</p>
+
+<img src="https://1.bp.blogspot.com/-L44aQgX4acE/XRuxWZH9WaI/AAAAAAAAA6k/i0Qmq5zWJUs33HMosvgFvACdC7w0LLfDQCLcBGAs/s1600/struc5.png" class="content-image">
+
+
+</div>
+
+
+<!-- 2.2 SYNTAX -->
+<div class="theory-card" id="s2-syntax">
+<h4>2.2 Syntax</h4>
+
+<p>
+Basic syntax of nested structure:
+</p>
+
+<div class="code-block">
+<textarea readonly>
+struct Inner {
+   dataType var1;
+};
+
+struct Outer {
+   dataType var2;
+   struct Inner innerVariable;
+};
+</textarea>
+</div>
+
+<p>
+Here, <strong>Inner structure</strong> is used inside Outer structure.
+</p>
+
+</div>
+
+
+<!-- 2.3 BASIC EXAMPLE -->
+<div class="theory-card" id="s2-example1">
+<h4>2.3 Basic Example</h4>
+
+<p>
+Let us create a Student with Address.
+</p>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea readonly>
+#include <stdio.h>
+
+struct Address {
+   char city[30];
+   int pincode;
+};
+
+struct Student {
+   int roll;
+   char name[30];
+   struct Address addr;
+};
+
+int main() {
+
+   struct Student s1 = {101, "Rahul", {"Hyderabad", 500081}};
+
+   printf("Roll: %d\n", s1.roll);
+   printf("Name: %s\n", s1.name);
+   printf("City: %s\n", s1.addr.city);
+   printf("Pincode: %d\n", s1.addr.pincode);
+
+   return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Output</div>
+<div class="console">
+Roll: 101
+Name: Rahul
+City: Hyderabad
+Pincode: 500081
+</div>
+</div>
+
+</div>
+
+<p>
+Notice how we access nested members:
+</p>
+
+<pre>
+s1.addr.city
+</pre>
+
+<p>
+We use multiple dot operators to access inner structure members.
+</p>
+
+</div>
+
+
+<!-- 2.4 REAL TIME EXAMPLE -->
+<div class="theory-card" id="s2-example2">
+<h4>2.4 Real-Time Example</h4>
+
+<p>
+Let us take an example of a Company Employee.
+An employee has:
+</p>
+
+<ul>
+<li>Basic Details</li>
+<li>Salary Details</li>
+</ul>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea readonly>
+#include <stdio.h>
+
+struct Salary {
+   float basic;
+   float bonus;
+};
+
+struct Employee {
+   int id;
+   char name[30];
+   struct Salary sal;
+};
+
+int main() {
+
+   struct Employee e1 = {1, "Amit", {25000, 5000}};
+
+   float total = e1.sal.basic + e1.sal.bonus;
+
+   printf("Employee ID: %d\n", e1.id);
+   printf("Name: %s\n", e1.name);
+   printf("Total Salary: %.2f\n", total);
+
+   return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Output</div>
+<div class="console">
+Employee ID: 1
+Name: Amit
+Total Salary: 30000.00
+</div>
+</div>
+
+</div>
+
+<p>
+This structure closely matches real-world organization.
+</p>
+
+</div>
+
+
+<!-- 2.5 IMPORTANCE -->
+<div class="theory-card" id="s2-importance">
+<h4>2.5 Why We Use Nested Structures</h4>
+
+<ul>
+<li>Better real-world modeling</li>
+<li>Logical grouping of related data</li>
+<li>Improves readability</li>
+<li>Makes large programs organized</li>
+<li>Used in database systems</li>
+<li>Used in file handling systems</li>
+</ul>
+
+<p>
+In Data Structures, nested structures are important when designing:
+</p>
+
+<ul>
+<li>Linked Lists</li>
+<li>Trees</li>
+<li>Graphs</li>
+<li>Records</li>
+</ul>
+
+</div>
+</div>
+
+<!-- ================= SECTION 3 ================= -->
+<div class="section">
+
+<span class="badge-unit">Section 3</span>
+<h2 class="topic-header">3. Array of Structures</h2>
+
+<!-- ================= 3.1 INTRODUCTION ================= -->
+<div class="theory-card" id="s3-intro">
+<h4>3.1 Introduction</h4>
+
+<p>
+An <strong>Array of Structures</strong> is used when we want to store 
+multiple records of the same type.
+</p>
+
+<p>
+In real life, we don’t store only one student.
+We store many students.
+So instead of creating separate variables for each student,
+we use an <strong>array of structure</strong>.
+</p>
+
+<p>
+It combines:
+</p>
+
+<ul>
+<li>Structure → to store different types of data</li>
+<li>Array → to store multiple records</li>
+</ul>
+
+<img src="https://media.geeksforgeeks.org/wp-content/uploads/20220721080308/array.png" class="content-image">
+
+</div>
+
+
+<!-- ================= 3.2 WHY NEEDED ================= -->
+<div class="theory-card" id="s3-need">
+<h4>3.2 Why We Need Array of Structures?</h4>
+
+<p>
+Suppose a class has 100 students.
+If we use only structure:
+</p>
+
+<pre>
+struct Student s1;
+struct Student s2;
+struct Student s3;
+</pre>
+
+<p>
+This is not practical.
+Instead we use:
+</p>
+
+<pre>
+struct Student s[100];
+</pre>
+
+<p>
+Now we can access students like:
+</p>
+
+<pre>
+s[0], s[1], s[2] ...
+</pre>
+
+<p>
+This makes our program simple and efficient.
+</p>
+
+</div>
+
+
+<!-- ================= 3.3 SYNTAX ================= -->
+<div class="theory-card" id="s3-syntax">
+<h4>3.3 Syntax</h4>
+
+<pre>
+struct Student {
+   int roll;
+   char name[50];
+   float marks;
+};
+
+struct Student s[3];
+</pre>
+
+<p>Here:</p>
+
+<ul>
+<li>s is an array</li>
+<li>Each element of s is a structure</li>
+<li>s[0], s[1], s[2] are separate student records</li>
+</ul>
+
+</div>
+
+
+<!-- ================= 3.4 EXAMPLE PROGRAM ================= -->
+<div class="theory-card" id="s3-example">
+<h4>3.4 Example Program</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea>
+#include <stdio.h>
+
+struct Student {
+   int roll;
+   char name[50];
+   float marks;
+};
+
+int main() {
+
+   struct Student s[2];
+
+   s[0].roll = 101;
+   s[0].marks = 85.5;
+
+   s[1].roll = 102;
+   s[1].marks = 90.0;
+
+   printf("Student 1 Roll: %d\n", s[0].roll);
+   printf("Student 1 Marks: %.1f\n", s[0].marks);
+
+   printf("Student 2 Roll: %d\n", s[1].roll);
+   printf("Student 2 Marks: %.1f\n", s[1].marks);
+
+   return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+Student 1 Roll: 101
+Student 1 Marks: 85.5
+Student 2 Roll: 102
+Student 2 Marks: 90.0
+</div>
+</div>
+
+</div>
+
+<p>Notice carefully:</p>
+
+<ul>
+<li>s[0] refers to first student</li>
+<li>s[1] refers to second student</li>
+<li>We use dot operator to access members</li>
+</ul>
+
+</div>
+
+
+<!-- ================= 3.5 COMPARISON ================= -->
+<div class="theory-card" id="s3-compare">
+<h4>3.5 Structure vs Array of Structures</h4>
+
+<table style="width:100%; border-collapse:collapse; text-align:left;">
+<tr>
+<th style="border:1px solid #ccc; padding:10px;">Structure</th>
+<th style="border:1px solid #ccc; padding:10px;">Array of Structures</th>
+</tr>
+
+<tr>
+<td style="border:1px solid #ccc; padding:10px;">
+Stores one record
+</td>
+<td style="border:1px solid #ccc; padding:10px;">
+Stores multiple records
+</td>
+</tr>
+
+<tr>
+<td style="border:1px solid #ccc; padding:10px;">
+struct Student s;
+</td>
+<td style="border:1px solid #ccc; padding:10px;">
+struct Student s[100];
+</td>
+</tr>
+
+<tr>
+<td style="border:1px solid #ccc; padding:10px;">
+Used for single data entity
+</td>
+<td style="border:1px solid #ccc; padding:10px;">
+Used in real-world applications
+</td>
+</tr>
+
+</table>
+
+</div>
+
+
+<!-- ================= 3.6 EXAM POINTS ================= -->
+<div class="theory-card" id="s3-exam">
+<h4>3.6 Important Points for Exams</h4>
+
+<ul>
+<li>Used to store multiple records.</li>
+<li>Declared using structure + array syntax.</li>
+<li>Accessed using index and dot operator.</li>
+<li>Very important for real-world data storage.</li>
+<li>Frequently asked in 5-mark questions.</li>
+</ul>
+
+<p><strong>Exam Definition (Write Like This):</strong></p>
+
+<p>
+An array of structures is a collection of structure variables stored
+in an array form. It is used to store multiple records of the same type
+efficiently.
+</p>
+
+</div>
+</div>
+
+<!-- ================= SECTION 4 ================= -->
+<div class="section">
+
+<span class="badge-unit">Section 4</span>
+<h2 class="topic-header">4. Passing Structures to Functions</h2>
+
+
+<!-- ================= 4.1 INTRODUCTION ================= -->
+<div class="theory-card" id="s4-intro">    
+
+<h4>4.1 Introduction</h4>
+
+<p>
+In C programming, structures can be passed to functions
+just like normal variables.
+</p>
+
+<p>
+There are two ways to pass a structure:
+</p>
+
+<ul>
+<li><strong>Passing by Value</strong></li>
+<li><strong>Passing by Reference (Using Pointer)</strong></li>
+</ul>
+
+<p>
+Understanding this is very important because
+it decides whether changes inside function will affect
+original data or not.
+</p>
+
+<img src="https://www.shutterstock.com/image-vector/african-american-sprinter-passes-baton-260nw-474019120.jpg" class="content-image">
+
+
+</div>
+
+
+<!-- ================= 4.2 PASS BY VALUE ================= -->
+<div class="theory-card" id="s4-byvalue">
+
+<h4>4.2 Passing Structure by Value</h4>
+
+<p>
+When we pass structure by value,
+a <strong>copy</strong> of the structure is sent to function.
+</p>
+
+<p>
+Any changes inside function will NOT affect original structure.
+</p>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea>
+#include <stdio.h>
+
+struct Student {
+   int roll;
+};
+
+void display(struct Student s) {
+   s.roll = 200;   // changing copy
+   printf("Inside Function: %d\n", s.roll);
+}
+
+int main() {
+
+   struct Student s1 = {101};
+
+   display(s1);
+
+   printf("Outside Function: %d\n", s1.roll);
+
+   return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+Inside Function: 200
+Outside Function: 101
+</div>
+</div>
+
+</div>
+
+<p>Notice:</p>
+
+<ul>
+<li>Original value remains 101</li>
+<li>Only copy changed inside function</li>
+</ul>
+
+</div>
+
+
+<!-- ================= 4.3 PASS BY REFERENCE ================= -->
+<div class="theory-card" id="s4-byref">
+
+<h4>4.3 Passing Structure by Reference</h4>
+
+<p>
+When we pass structure using pointer,
+we send the <strong>address</strong> of structure.
+</p>
+
+<p>
+Changes inside function WILL affect original structure.
+</p>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea>
+#include <stdio.h>
+
+struct Student {
+   int roll;
+};
+
+void modify(struct Student *s) {
+   s->roll = 200;   // modifying original
+}
+
+int main() {
+
+   struct Student s1 = {101};
+
+   modify(&s1);
+
+   printf("After Modification: %d\n", s1.roll);
+
+   return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+After Modification: 200
+</div>
+</div>
+
+</div>
+
+<p>Here:</p>
+
+<ul>
+<li>We passed address using &amp;</li>
+<li>We accessed using arrow operator -&gt;</li>
+<li>Original value changed</li>
+</ul>
+
+</div>
+
+
+<!-- ================= 4.4 DIFFERENCE ================= -->
+<div class="theory-card" id="s4-diff">
+
+<h4>4.4 Difference Between Value and Reference</h4>
+
+<table style="width:100%; border-collapse:collapse; text-align:left;">
+<tr>
+<th style="border:1px solid #ccc; padding:10px;">Pass by Value</th>
+<th style="border:1px solid #ccc; padding:10px;">Pass by Reference</th>
+</tr>
+
+<tr>
+<td style="border:1px solid #ccc; padding:10px;">
+Copy of structure is sent
+</td>
+<td style="border:1px solid #ccc; padding:10px;">
+Address of structure is sent
+</td>
+</tr>
+
+<tr>
+<td style="border:1px solid #ccc; padding:10px;">
+Original data NOT changed
+</td>
+<td style="border:1px solid #ccc; padding:10px;">
+Original data gets modified
+</td>
+</tr>
+
+<tr>
+<td style="border:1px solid #ccc; padding:10px;">
+Uses dot operator
+</td>
+<td style="border:1px solid #ccc; padding:10px;">
+Uses arrow operator
+</td>
+</tr>
+
+</table>
+
+</div>
+
+
+<!-- ================= 4.5 EXAM POINTS ================= -->
+<div class="theory-card" id="s4-exam">
+
+<h4>4.5 Important Exam Points</h4>
+
+<ul>
+<li>Structures can be passed by value or reference.</li>
+<li>Pass by value creates copy.</li>
+<li>Pass by reference modifies original.</li>
+<li>Pointer syntax is important.</li>
+<li>Frequently asked in 5-mark question.</li>
+</ul>
+
+<p><strong>Exam Definition (Write Like This):</strong></p>
+
+<p>
+A structure can be passed to a function either by value or by reference.
+In pass by value, a copy of structure is passed.
+In pass by reference, address of structure is passed using pointer,
+allowing modification of original data.
+</p>
+
+</div>
+</div>
+
+<!-- ================= SECTION 5 ================= -->
+<div class="section">
+
+<span class="badge-unit">Section 5</span>
+<h2 class="topic-header">5. Unions in C</h2>
+
+
+<!-- ================= 5.1 INTRODUCTION ================= -->
+<div class="theory-card" id="s5-intro">
+
+<h4>5.1 Introduction</h4>
+
+<p>
+A <strong>Union</strong> in C is a user-defined data type 
+similar to structure.
+</p>
+
+<p>
+The main difference is:
+<strong>All members share the same memory location.</strong>
+</p>
+
+<p>
+In structure → each member gets separate memory.
+In union → all members use same memory.
+</p>
+
+<p>
+That means at a time, union can store value of 
+only ONE member.
+</p>
+
+<img src="https://i.ytimg.com/vi/KL65a0TyeYo/maxresdefault.jpg" class="content-image">
+
+
+</div>
+
+
+<!-- ================= 5.2 SYNTAX ================= -->
+<div class="theory-card" id="s5-syntax">
+
+<h4>5.2 Syntax</h4>
+
+<pre>
+union Data {
+   int i;
+   float f;
+   char name[20];
+};
+</pre>
+
+<p>
+Union is declared using <strong>union</strong> keyword.
+</p>
+
+</div>
+
+
+<!-- ================= 5.3 EXAMPLE PROGRAM ================= -->
+<div class="theory-card" id="s5-example">
+
+<h4>5.3 Example Program</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea>
+#include <stdio.h>
+
+union Data {
+   int i;
+   float f;
+};
+
+int main() {
+
+   union Data d;
+
+   d.i = 10;
+   printf("Integer: %d\n", d.i);
+
+   d.f = 5.5;
+   printf("Float: %.1f\n", d.f);
+
+   return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+Integer: 10
+Float: 5.5
+</div>
+</div>
+
+</div>
+
+<p>
+Notice carefully:
+</p>
+
+<ul>
+<li>When we assign float, previous integer value is lost.</li>
+<li>Because both share same memory.</li>
+</ul>
+
+</div>
+
+
+<!-- ================= 5.4 STRUCTURE VS UNION ================= -->
+<div class="theory-card" id="s5-diff">
+
+<h4>5.4 Structure vs Union</h4>
+
+<table style="width:100%; border-collapse:collapse; text-align:left;">
+<tr>
+<th style="border:1px solid #ccc; padding:10px;">Structure</th>
+<th style="border:1px solid #ccc; padding:10px;">Union</th>
+</tr>
+
+<tr>
+<td style="border:1px solid #ccc; padding:10px;">
+Separate memory for each member
+</td>
+<td style="border:1px solid #ccc; padding:10px;">
+Same memory for all members
+</td>
+</tr>
+
+<tr>
+<td style="border:1px solid #ccc; padding:10px;">
+Can store all values at same time
+</td>
+<td style="border:1px solid #ccc; padding:10px;">
+Can store only one value at a time
+</td>
+</tr>
+
+<tr>
+<td style="border:1px solid #ccc; padding:10px;">
+Memory size = sum of all members
+</td>
+<td style="border:1px solid #ccc; padding:10px;">
+Memory size = size of largest member
+</td>
+</tr>
+
+</table>
+
+</div>
+
+
+<!-- ================= 5.5 EXAM POINTS ================= -->
+<div class="theory-card" id="s5-exam">
+
+<h4>5.5 Important Exam Points</h4>
+
+<ul>
+<li>Union shares memory among members.</li>
+<li>Only one member can store value at a time.</li>
+<li>Memory size equals largest data member.</li>
+<li>Declared using union keyword.</li>
+<li>Frequently asked theory question.</li>
+</ul>
+
+<p><strong>Exam Definition (Write Like This):</strong></p>
+
+<p>
+A union is a user-defined data type in C in which 
+all members share the same memory location.
+It is used when memory optimization is required.
+</p>
+
+</div>
+</div>
+
+<!-- ================= SECTION 6 ================= -->
+<div class="section">
+
+<span class="badge-unit">Section 6</span>
+<h2 class="topic-header">6. typedef in C</h2>
+
+
+<!-- ================= 6.1 INTRODUCTION ================= -->
+<div class="theory-card" id="s6-intro">
+
+<h4>6.1 Introduction</h4>
+
+<p>
+In C programming, <strong>typedef</strong> is used to create 
+a new name (alias) for an existing data type.
+</p>
+
+<p>
+It makes code shorter and easier to read.
+</p>
+
+<p>
+Instead of writing long data types repeatedly,
+we can create a simple name using typedef.
+</p>
+
+<img src="https://iq.opengenus.org/content/images/2019/06/Untitled-Diagram-2.png" class="content-image">
+
+</div>
+
+
+<!-- ================= 6.2 SYNTAX ================= -->
+<div class="theory-card" id="s6-syntax">
+
+<h4>6.2 Syntax</h4>
+
+<pre>
+typedef existing_datatype new_name;
+</pre>
+
+<p>
+Example:
+</p>
+
+<pre>
+typedef int Integer;
+</pre>
+
+<p>
+Now instead of writing <strong>int</strong>,
+we can write <strong>Integer</strong>.
+</p>
+
+</div>
+
+
+<!-- ================= 6.3 TYPEDEF WITH STRUCTURE ================= -->
+<div class="theory-card" id="s6-structure">
+
+<h4>6.3 typedef with Structure</h4>
+
+<p>
+Normally when we declare structure, we write:
+</p>
+
+<pre>
+struct Student s1;
+</pre>
+
+<p>
+Using typedef, we can remove the word <strong>struct</strong>.
+</p>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea>
+#include <stdio.h>
+
+typedef struct {
+   int roll;
+   float marks;
+} Student;
+
+int main() {
+
+   Student s1;
+
+   s1.roll = 101;
+   s1.marks = 88.5;
+
+   printf("Roll: %d\n", s1.roll);
+   printf("Marks: %.1f\n", s1.marks);
+
+   return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+Roll: 101
+Marks: 88.5
+</div>
+</div>
+
+</div>
+
+<p>
+Now we can directly write <strong>Student</strong>
+instead of <strong>struct Student</strong>.
+</p>
+
+</div>
+
+
+<!-- ================= 6.4 ADVANTAGES ================= -->
+<div class="theory-card" id="s6-advantages">
+
+<h4>6.4 Advantages of typedef</h4>
+
+<ul>
+<li>Makes code simple and readable.</li>
+<li>Reduces typing of long type names.</li>
+<li>Improves program clarity.</li>
+<li>Commonly used with structures and pointers.</li>
+</ul>
+
+<p>
+It is mostly used in large programs to make
+code professional.
+</p>
+
+</div>
+
+
+<!-- ================= 6.5 EXAM POINTS ================= -->
+<div class="theory-card" id="s6-exam">
+
+<h4>6.5 Important Exam Points</h4>
+
+<ul>
+<li>typedef creates alias name for existing datatype.</li>
+<li>Does not create new datatype.</li>
+<li>Commonly used with structure.</li>
+<li>Improves readability.</li>
+<li>Frequently asked 2–5 mark question.</li>
+</ul>
+
+<p><strong>Exam Definition (Write Like This):</strong></p>
+
+<p>
+typedef is a keyword in C used to create a new name
+for an existing data type. It improves readability
+and simplifies complex declarations.
+</p>
+
+</div>
+</div>
+
+<!-- ================= SECTION 7 ================= -->
+<div class="section">
+
+<span class="badge-unit">Section 7</span>
+<h2 class="topic-header">7. Enumerated Data Types (enum)</h2>
+
+
+<!-- ================= 7.1 INTRODUCTION ================= -->
+<div class="theory-card" id="s7-intro">
+
+<h4>7.1 Introduction</h4>
+
+<p>
+An <strong>Enumeration</strong> (enum) is a user-defined data type
+used to assign names to integer constants.
+</p>
+
+<p>
+It improves readability of the program.
+Instead of using numbers like 0, 1, 2,
+we can use meaningful names.
+</p>
+
+<p>
+Example:
+Instead of writing:
+</p>
+
+<pre>
+int status = 1;
+</pre>
+
+<p>
+We can write:
+</p>
+
+<pre>
+enum Status {Inactive, Active};
+</pre>
+
+<p>
+This makes code easier to understand.
+</p>
+
+<img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/Enum-In-C.png" class="content-image">
+
+
+</div>
+
+
+<!-- ================= 7.2 SYNTAX ================= -->
+<div class="theory-card" id="s7-syntax">
+
+<h4>7.2 Syntax</h4>
+
+<pre>
+enum enum_name {
+   constant1,
+   constant2,
+   constant3
+};
+</pre>
+
+<p>
+Example:
+</p>
+
+<pre>
+enum Day {Sunday, Monday, Tuesday};
+</pre>
+
+</div>
+
+
+<!-- ================= 7.3 EXAMPLE PROGRAM ================= -->
+<div class="theory-card" id="s7-example">
+
+<h4>7.3 Example Program</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea>
+#include <stdio.h>
+
+enum Day {Sunday, Monday, Tuesday};
+
+int main() {
+
+   enum Day today;
+
+   today = Monday;
+
+   printf("Value of Monday: %d\n", today);
+
+   return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+Value of Monday: 1
+</div>
+</div>
+
+</div>
+
+<p>
+Explanation:
+</p>
+
+<ul>
+<li>Sunday = 0</li>
+<li>Monday = 1</li>
+<li>Tuesday = 2</li>
+</ul>
+
+<p>
+Enum constants automatically start from 0.
+</p>
+
+</div>
+
+
+<!-- ================= 7.4 DEFAULT VALUES ================= -->
+<div class="theory-card" id="s7-values">
+
+<h4>7.4 Assigning Custom Values</h4>
+
+<p>
+We can also assign custom integer values.
+</p>
+
+<pre>
+enum Week {
+   Sun = 1,
+   Mon,
+   Tue
+};
+</pre>
+
+<p>
+Now:
+</p>
+
+<ul>
+<li>Sun = 1</li>
+<li>Mon = 2</li>
+<li>Tue = 3</li>
+</ul>
+
+<p>
+If first value is assigned,
+next values increase automatically.
+</p>
+
+</div>
+
+
+<!-- ================= 7.5 EXAM POINTS ================= -->
+<div class="theory-card" id="s7-exam">
+
+<h4>7.5 Important Exam Points</h4>
+
+<ul>
+<li>enum assigns names to integer constants.</li>
+<li>Default value starts from 0.</li>
+<li>Values automatically increment by 1.</li>
+<li>Improves readability of program.</li>
+<li>Frequently asked theory question.</li>
+</ul>
+
+<p><strong>Exam Definition (Write Like This):</strong></p>
+
+<p>
+Enumeration is a user-defined data type in C that assigns
+names to integral constants, making programs more readable
+and meaningful.
+</p>
+
+</div>
+</div>
+
+
+</div>
+</div>
+
+<footer>
+<h3>ANURAG UNIVERSITY</h3>
+<p>Department of Computer Science & Engineering</p>
+<p>Data Structures • UNIT I</p>
+<p style="margin-top:30px;font-size:.85rem;opacity:.6;">
+© 2026 Anurag University • All Rights Reserved
+</p>
+</footer>
+
+</body>
+</html>
+>>>>>>> b1b26ef39d808d5c748be1c3aff4dc092cc51701

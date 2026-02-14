@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1942,3 +1943,1949 @@ realloc(), and free() from stdlib.h.
 
 </body>
 </html>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UNIT II – Pointers | Data Structures</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Fira+Code&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --accent:#00f2ff;
+  --dark:#0f0f1a;
+  --card:#151528;
+  --code-bg:#0b1120;
+}
+
+body{
+  margin:0;
+  font-family:'Outfit',sans-serif;
+  background:linear-gradient(135deg,#0f0f1a,#1a1a40);
+  color:#fff;
+}
+
+/* ================= NAVBAR ================= */
+.main-navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 8%;
+    background:#12122b;
+    box-shadow:0 0 20px rgba(0,242,255,0.25);
+    z-index:2000;
+    box-sizing: border-box;
+}
+
+.logo-container{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    flex:1;              /* allow shrinking */
+    min-width:0;         /* allow text shrink */
+}
+
+.logo-container img{
+    height:80px;
+    border-radius:8px;
+    transition:.3s ease;
+}
+
+.logo-container img:hover{
+    box-shadow:0 0 15px var(--accent);
+}
+
+.logo-text{
+    font-size:16px;      /* slightly smaller */
+    font-weight:700;
+    color:var(--accent);
+    white-space:nowrap;  /* prevent wrapping */
+    overflow:hidden;     
+    text-overflow:ellipsis;  /* adds ... if too long */
+}
+
+/* Nav Links */
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:15px;
+    margin:0;
+    padding:0;
+}
+
+.nav-links li{
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    padding:8px 18px;
+    border-radius:6px;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    background:var(--accent);
+    color:black;
+    box-shadow:0 0 10px var(--accent);
+}
+
+/* Prevent content hiding */
+body{ 
+    padding-top:100px; 
+    overflow-x:hidden;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+  position:fixed;
+  top:100px;                 /* same as navbar height */
+  left:0;
+  width:280px;
+  height: calc(100vh - 100px);  /* full remaining screen */
+  background:#12122b;
+  padding:2rem 1.5rem;
+  overflow-y:auto;           /* ENABLE SCROLL */
+  border-right:1px solid rgba(0,242,255,.2);
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+  z-index:1000;
+}
+
+
+.sidebar .main-topic{
+  font-weight:800;
+  margin-bottom:10px;
+}
+
+.sidebar a{
+  display:block;
+  color:#cbd5e1;
+  padding:7px 10px;
+  text-decoration:none;
+  border-radius:6px;
+  margin-bottom:4px;
+}
+/* SUBTOPIC STYLE */
+.sidebar a.level-2{
+  padding-left:30px;      /* indentation */
+  font-size:0.85rem;      /* smaller size */
+  opacity:0.8;           /* lighter */
+  font-weight:400;
+  color:#9ca3af; 
+}
+
+.sidebar a:hover{
+  background:rgba(0,242,255,.15);
+  color:var(--accent);
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content{
+  margin-left:280px;
+  padding:3rem;
+}
+
+.section{
+  background:var(--card);
+  padding:60px;
+  border-radius:25px;
+  margin-bottom:90px;
+  box-shadow:0 25px 45px rgba(0,0,0,.5);
+  scroll-margin-top:100px;
+}
+
+.topic-header{
+  font-size:2.2rem;
+  font-weight:800;
+  border-left:8px solid var(--accent);
+  padding-left:20px;
+}
+
+.badge-unit{
+  background:var(--accent);
+  color:#000;
+  padding:8px 22px;
+  border-radius:50px;
+  font-weight:700;
+  margin-bottom:20px;
+  display:inline-block;
+  box-shadow:0 0 15px var(--accent);
+}
+
+.content-image{
+    width:60%;
+    max-width:600px;
+    display:block;
+    margin:20px auto;
+    border-radius:12px;
+}
+
+
+/* ================= THEORY CARD ================= */
+.theory-card{
+  background:#1c1c35;
+  border-left:5px solid var(--accent);
+  padding:30px;
+  margin:35px 0;
+  border-radius:16px;
+  scroll-margin-top: 110px;
+}
+
+/* ================= CODE + OUTPUT ================= */
+.ide-shell{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  margin-top:20px;
+}
+
+.code-block{
+  background:var(--code-bg);
+  padding:20px;
+  border-radius:15px;
+}
+
+textarea{
+  width:100%;
+  min-height:250px;
+  background:transparent;
+  color:#34d399;
+  font-family:'Fira Code',monospace;
+  border:none;
+  resize:none;
+  outline:none;
+}
+
+.output-block{
+  background:#111827;
+  padding:20px;
+  border-radius:15px;
+  border-left:4px solid var(--accent);
+}
+
+.output-title{
+  color:var(--accent);
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.console{
+  font-family:'Fira Code',monospace;
+  color:#00ff88;
+  white-space:pre-line;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#12122b;
+  border-top:2px solid var(--accent);
+  padding:60px 20px;
+  margin-top:120px;
+  text-align:center;
+}
+
+@media(max-width:992px){
+  .sidebar{display:none}
+  .main-content{margin-left:0}
+  .ide-shell{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="main-navbar">
+    <div class="logo-container">
+        <a href="index.html">
+            <img src="https://play-lh.googleusercontent.com/Hx0mvInDf5ipoPm-MYbeBidHDJgxs4Q6fa_bikOYT0rhySHn72CaZHGLRTWBkS_AIZ0=w240-h480-rw" alt="Logo">
+        </a>
+        <span class="logo-text">ANURAG UNIVERSITY — DATA STRUCTURES</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="index.html" >Home</a></li>
+    </ul>
+</nav>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+
+<div class="main-topic">UNIT II – POINTERS</div>
+
+<div class="main-topic">1. Introduction</div>
+<a href="#s1-intro" class="level-2">1.1 What is a Pointer?</a>
+<a href="#s1-need" class="level-2">1.2 Why We Need Pointers?</a>
+<a href="#s1-syntax" class="level-2">1.3 Declaration & Syntax</a>
+<a href="#s1-example" class="level-2">1.4 Basic Example</a>
+<a href="#s1-operators" class="level-2">1.5 Pointer Operators</a>
+<a href="#s1-exam" class="level-2">1.6 Exam Points</a>
+
+<div class="main-topic">2. Pointer Arithmetic</div>
+<a href="#s2-intro" class="level-2">2.1 Introduction</a>
+<a href="#s2-rules" class="level-2">2.2 Arithmetic Rules</a>
+<a href="#s2-example" class="level-2">2.3 Example Program</a>
+<a href="#s2-exam" class="level-2">2.4 Exam Points</a>
+
+<div class="main-topic">3. Pointers & Arrays</div>
+<a href="#s3-intro" class="level-2">3.1 Introduction</a>
+<a href="#s3-add" class="level-2">3.2 Increment & Decrement</a>
+<a href="#s3-compare" class="level-2">3.3 Pointer Comparison</a>
+<a href="#s3-example" class="level-2">3.4 Example Program</a>
+<a href="#s3-exam" class="level-2">3.5 Exam Points</a>
+
+<div class="main-topic">4. Pointers to Structures</div>
+<a href="#s4-intro" class="level-2">4.1 Introduction</a>
+<a href="#s4-need" class="level-2">4.2 Why Use It?</a>
+<a href="#s4-syntax" class="level-2">4.3 Syntax</a>
+<a href="#s4-example" class="level-2">4.4 Example Program</a>
+<a href="#s4-arrow" class="level-2">4.5 Arrow Operator</a>
+<a href="#s4-exam" class="level-2">4.6 Exam Points</a>
+
+<div class="main-topic">5. Pointers & Strings</div>
+<a href="#s5-intro" class="level-2">5.1 Introduction</a>
+<a href="#s5-relationship" class="level-2">5.2 Pointer & String Relation</a>
+<a href="#s5-syntax" class="level-2">5.3 Declaration</a>
+<a href="#s5-example" class="level-2">5.4 Example Program</a>
+<a href="#s5-array-vs-pointer" class="level-2">5.5 Array vs Pointer</a>
+<a href="#s5-exam" class="level-2">5.6 Exam Points</a>
+
+<div class="main-topic">6. Pointers & Functions</div>
+<a href="#s6-intro" class="level-2">6.1 Introduction</a>
+<a href="#s6-need" class="level-2">6.2 Why Use Pointers in Functions?</a>
+<a href="#s6-passvalue" class="level-2">6.3 Without Pointer (Pass by Value)</a>
+<a href="#s6-passref" class="level-2">6.4 With Pointer (Pass by Reference)</a>
+<a href="#s6-example" class="level-2">6.5 Swap Example</a>
+<a href="#s6-exam" class="level-2">6.6 Exam Points</a>
+
+<div class="main-topic">7. Pointers to Pointers</div>
+<a href="#s7-intro" class="level-2">7.1 Introduction</a>
+<a href="#s7-need" class="level-2">7.2 Why We Need It?</a>
+<a href="#s7-syntax" class="level-2">7.3 Declaration & Syntax</a>
+<a href="#s7-example" class="level-2">7.4 Basic Example</a>
+<a href="#s7-memory" class="level-2">7.5 Memory Representation</a>
+<a href="#s7-exam" class="level-2">7.6 Exam Points</a>
+
+<div class="main-topic">8. Dynamic Memory Allocation</div>
+<a href="#s8-intro" class="level-2">8.1 Introduction</a>
+<a href="#s8-need" class="level-2">8.2 Why We Need DMA?</a>
+<a href="#s8-functions" class="level-2">8.3 Memory Functions</a>
+<a href="#s8-malloc" class="level-2">8.4 malloc()</a>
+<a href="#s8-calloc" class="level-2">8.5 calloc()</a>
+<a href="#s8-realloc" class="level-2">8.6 realloc()</a>
+<a href="#s8-free" class="level-2">8.7 free()</a>
+<a href="#s8-example" class="level-2">8.8 Complete Example</a>
+<a href="#s8-exam" class="level-2">8.9 Exam Points</a>
+
+</aside>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="main-content">
+
+<!-- ================= SECTION 1 ================= -->
+<div class="section">
+
+<span class="badge-unit">Section 1</span>
+<h2 class="topic-header">1. Introduction to Pointers</h2>
+
+<!-- 1.1 WHAT IS POINTER -->
+<div class="theory-card" id="s1-intro">
+<h4>1.1 What is a Pointer?</h4>
+
+<p>
+A <strong>Pointer</strong> is a special variable that stores the 
+<strong>memory address</strong> of another variable.
+</p>
+
+<p>
+Normally variables store values.
+But pointers store <strong>address of variables</strong>.
+</p>
+
+<p>
+Simple Example:
+</p>
+
+<ul>
+<li>Variable → Stores Value</li>
+<li>Pointer → Stores Address</li>
+</ul>
+
+<p>
+If a variable is a house, pointer is the house address.
+</p>
+
+<img src="https://cdn.educba.com/academy/wp-content/uploads/2020/01/Pointers-in-Data-Structure.jpg" class="content-image">
+
+
+</div>
+
+<!-- 1.2 WHY POINTERS -->
+<div class="theory-card" id="s1-need">
+<h4>1.2 Why We Need Pointers?</h4>
+
+<p>
+Pointers are very important in C because:
+</p>
+
+<ul>
+<li>Used for dynamic memory allocation</li>
+<li>Used to pass arguments efficiently</li>
+<li>Used in data structures like linked list, trees</li>
+<li>Helps in memory management</li>
+</ul>
+
+<p>
+Without pointers, advanced data structures are not possible.
+</p>
+
+</div>
+
+<!-- 1.3 DECLARATION -->
+<div class="theory-card" id="s1-syntax">
+<h4>1.3 Declaration & Syntax</h4>
+
+<p>
+Pointer is declared using <strong>*</strong> symbol.
+</p>
+
+<pre>
+data_type *pointer_name;
+</pre>
+
+<p>
+Example:
+</p>
+
+<pre>
+int *ptr;
+</pre>
+
+<p>
+This means:
+ptr is a pointer that stores address of an integer.
+</p>
+
+</div>
+
+<!-- 1.4 BASIC EXAMPLE -->
+<div class="theory-card" id="s1-example">
+<h4>1.4 Basic Example</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea>
+#include <stdio.h>
+
+int main() {
+
+    int a = 10;
+    int *ptr = &a;
+
+    printf("Value of a: %d\n", a);
+    printf("Address of a: %p\n", &a);
+    printf("Pointer value: %p\n", ptr);
+    printf("Value using pointer: %d\n", *ptr);
+
+    return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+Value of a: 10
+Address of a: (some address)
+Pointer value: (same address)
+Value using pointer: 10
+</div>
+</div>
+
+</div>
+
+<p>
+Explanation:
+</p>
+
+<ul>
+<li>&a gives address of variable</li>
+<li>ptr stores that address</li>
+<li>*ptr gives value at that address</li>
+</ul>
+
+</div>
+
+<!-- 1.5 POINTER OPERATORS -->
+<div class="theory-card" id="s1-operators">
+<h4>1.5 Pointer Operators</h4>
+
+<ul>
+<li><strong>&</strong> → Address operator (gives address)</li>
+<li><strong>*</strong> → Dereference operator (gives value at address)</li>
+</ul>
+
+<p>
+Example:
+</p>
+
+<pre>
+int a = 5;
+int *p = &a;
+
+printf("%d", *p);   // prints 5
+</pre>
+
+</div>
+
+<!-- 1.6 EXAM POINTS -->
+<div class="theory-card" id="s1-exam">
+<h4>1.6 Important Exam Points</h4>
+
+<ul>
+<li>Pointer stores memory address.</li>
+<li>Declared using * symbol.</li>
+<li>& gives address.</li>
+<li>* gives value at address.</li>
+<li>Very important 5-mark question.</li>
+</ul>
+
+<p>
+Exam Definition (Write Like This):
+</p>
+
+<p>
+A pointer is a variable that stores the address of another variable.
+It is declared using * symbol and is used for dynamic memory
+management and advanced data structures.
+</p>
+
+</div>
+</div>
+
+<!-- ================= SECTION 2 ================= -->
+<div class="section" id="s2">
+
+<span class="badge-unit">Section 2</span>
+<h2 class="topic-header">2. Pointer Arithmetic</h2>
+
+<!-- ================= INTRO ================= -->
+<div class="theory-card" id="s2-intro">
+<h4>2.1 Introduction</h4>
+
+<p>
+Pointer Arithmetic means performing arithmetic operations 
+on pointer variables.
+</p>
+
+<p>
+Since pointers store memory addresses, when we increase 
+or decrease a pointer, it moves to the next memory location.
+</p>
+
+<p>
+Important:
+Pointer arithmetic depends on the data type.
+</p>
+
+<img src="https://dotnettutorials.net/wp-content/uploads/2021/12/word-image-297.png" class="content-image">
+
+
+</div>
+
+
+<!-- ================= RULES ================= -->
+<div class="theory-card" id="s2-rules">
+<h4>2.2 Arithmetic Rules</h4>
+
+<p>You can perform:</p>
+
+<ul>
+<li>Increment (p++)</li>
+<li>Decrement (p--)</li>
+<li>Add integer (p + 1)</li>
+<li>Subtract integer (p - 1)</li>
+<li>Subtract two pointers</li>
+</ul>
+
+<p>
+But you cannot:
+</p>
+
+<ul>
+<li>Add two pointers</li>
+<li>Multiply pointers</li>
+<li>Divide pointers</li>
+</ul>
+
+<p>
+When pointer increases by 1,
+it increases by size of its data type.
+</p>
+
+</div>
+
+
+<!-- ================= EXAMPLE ================= -->
+<div class="theory-card" id="s2-example">
+<h4>2.3 Example Program</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea oninput="updateOutput(this)">
+#include <stdio.h>
+
+int main() {
+
+    int arr[3] = {10, 20, 30};
+    int *p = arr;
+
+    printf("Value: %d\n", *p);
+
+    p++;  // move to next element
+
+    printf("Next Value: %d\n", *p);
+
+    return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+Value: 10
+Next Value: 20
+</div>
+</div>
+
+</div>
+
+<p>
+Explanation:
+<ul>
+<li>p initially points to arr[0]</li>
+<li>After p++, it points to arr[1]</li>
+<li>*p gives value stored at that address</li>
+</ul>
+</p>
+
+</div>
+
+
+<!-- ================= EXAM POINTS ================= -->
+<div class="theory-card" id="s2-exam">
+<h4>2.4 Important Exam Points</h4>
+
+<ul>
+<li>Pointer arithmetic depends on data type size.</li>
+<li>Increment moves pointer to next memory block.</li>
+<li>Only integer operations allowed with pointer.</li>
+<li>Frequently asked in 5-mark questions.</li>
+</ul>
+
+<p>
+Exam Definition:
+</p>
+
+<p>
+Pointer arithmetic refers to performing arithmetic operations
+such as increment, decrement, addition, and subtraction on 
+pointer variables to navigate through memory locations.
+</p>
+
+</div>
+</div>
+
+<!-- ================= SECTION 3 ================= -->
+<div class="section">
+
+<span class="badge-unit">Section 3</span>
+<h2 class="topic-header">3. Pointers & Arrays</h2>
+
+<!-- ================= INTRO ================= -->
+<div class="theory-card" id="s3-intro">
+<h4>3.1 Introduction</h4>
+
+<p>
+Pointers and Arrays are closely related in C.
+In fact, the name of an array itself acts like a pointer.
+</p>
+
+<p>
+Important idea:
+<ul>
+<li>Array stores multiple values.</li>
+<li>Pointer can access those values using memory address.</li>
+</ul>
+</p>
+
+<p>
+Very important concept:
+The name of array represents the address of first element.
+</p>
+
+<img src="https://i.sstatic.net/yh3qY.png" class="content-image">
+
+
+</div>
+
+
+<!-- ================= RELATION ================= -->
+<div class="theory-card" id="s3-relation">
+<h4>3.2 Relation Between Array & Pointer</h4>
+
+<pre>
+int arr[3] = {10, 20, 30};
+
+arr        → address of first element
+&arr[0]    → same address
+</pre>
+
+<p>
+That means:
+</p>
+
+<pre>
+arr == &arr[0]
+</pre>
+
+<p>
+So we can assign:
+</p>
+
+<pre>
+int *p = arr;
+</pre>
+
+<p>
+Now pointer p points to first element of array.
+</p>
+
+</div>
+
+
+<!-- ================= EXAMPLE 1 ================= -->
+<div class="theory-card" id="s3-example1">
+<h4>3.3 Accessing Array Using Pointer</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea oninput="updateOutput(this)">
+#include <stdio.h>
+
+int main() {
+
+    int arr[3] = {10, 20, 30};
+    int *p = arr;
+
+    printf("%d\n", *p);        // 10
+    printf("%d\n", *(p+1));    // 20
+    printf("%d\n", *(p+2));    // 30
+
+    return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+10
+20
+30
+</div>
+</div>
+
+</div>
+
+<p>
+Explanation:
+<ul>
+<li>*p → first element</li>
+<li>*(p+1) → second element</li>
+<li>*(p+2) → third element</li>
+</ul>
+</p>
+
+</div>
+
+
+<!-- ================= EXAMPLE 2 ================= -->
+<div class="theory-card" id="s3-example2">
+<h4>3.4 Pointer Arithmetic with Array</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea oninput="updateOutput(this)">
+#include <stdio.h>
+
+int main() {
+
+    int arr[5] = {1, 2, 3, 4, 5};
+    int *p = arr;
+
+    for(int i = 0; i < 5; i++) {
+        printf("%d ", *(p + i));
+    }
+
+    return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+1 2 3 4 5
+</div>
+</div>
+
+</div>
+
+<p>
+Here:
+<ul>
+<li>p + i moves pointer to next memory location.</li>
+<li>*(p + i) accesses element.</li>
+</ul>
+</p>
+
+</div>
+
+
+<!-- ================= DIFFERENCE ================= -->
+<div class="theory-card" id="s3-diff">
+<h4>3.5 Difference Between Array & Pointer</h4>
+
+<table style="width:100%; border-collapse:collapse;">
+<tr>
+<th style="border:1px solid #ccc; padding:10px;">Array</th>
+<th style="border:1px solid #ccc; padding:10px;">Pointer</th>
+</tr>
+
+<tr>
+<td style="border:1px solid #ccc; padding:10px;">
+Fixed memory size
+</td>
+<td style="border:1px solid #ccc; padding:10px;">
+Can point to different locations
+</td>
+</tr>
+
+<tr>
+<td style="border:1px solid #ccc; padding:10px;">
+Cannot be reassigned
+</td>
+<td style="border:1px solid #ccc; padding:10px;">
+Can be reassigned
+</td>
+</tr>
+
+<tr>
+<td style="border:1px solid #ccc; padding:10px;">
+arr = something ❌ not allowed
+</td>
+<td style="border:1px solid #ccc; padding:10px;">
+p = something ✅ allowed
+</td>
+</tr>
+</table>
+
+<img src="https://iies.in/wp-content/uploads/2023/08/Blog-Post-Website-5-min-1-480x380.png" class="content-image">
+
+
+</div>
+
+
+<!-- ================= EXAM POINTS ================= -->
+<div class="theory-card" id="s3-exam">
+<h4>3.6 Important Exam Points</h4>
+
+<ul>
+<li>Array name is a pointer to first element.</li>
+<li>arr == &arr[0]</li>
+<li>Pointer arithmetic works with arrays.</li>
+<li>*(p + i) is same as arr[i]</li>
+<li>Very important for 5-mark & 10-mark questions.</li>
+</ul>
+
+<p>
+Exam Definition (Write Like This):
+</p>
+
+<p>
+An array name represents the base address of the array.
+Pointers can be used to access array elements using pointer arithmetic.
+</p>
+
+</div>
+</div>
+
+<!-- ================= SECTION 4 ================= -->
+<div class="section">
+
+<span class="badge-unit">Section 4</span>
+<h2 class="topic-header">4. Pointers to Structures</h2>
+
+
+<!-- 4.1 INTRODUCTION -->
+<div class="theory-card" id="s4-intro">
+<h4>4.1 Introduction</h4>
+
+<p>
+A <strong>Pointer to Structure</strong> is a pointer variable
+that stores the address of a structure.
+</p>
+
+<p>
+Instead of accessing structure using dot operator (.),
+we use pointer and arrow operator (->).
+</p>
+
+<p>
+Normal structure:
+</p>
+
+<pre>
+struct Student s1;
+</pre>
+
+<p>
+Pointer to structure:
+</p>
+
+<pre>
+struct Student *ptr;
+</pre>
+
+<img src="https://miro.medium.com/1*hYtPJIt0A8lLBe5UIilHTA.png" class="content-image">
+
+</div>
+
+
+<!-- 4.2 WHY WE NEED -->
+<div class="theory-card" id="s4-need">
+<h4>4.2 Why We Need Pointers to Structures?</h4>
+
+<p>
+Pointers to structures are useful when:
+</p>
+
+<ul>
+<li>Passing structures to functions efficiently</li>
+<li>Working with dynamic memory allocation</li>
+<li>Handling large data structures</li>
+<li>Saving memory</li>
+</ul>
+
+<p>
+Instead of copying entire structure,
+we pass only its address.
+</p>
+
+</div>
+
+
+<!-- 4.3 SYNTAX -->
+<div class="theory-card" id="s4-syntax">
+<h4>4.3 Syntax</h4>
+
+<pre>
+struct Student {
+   int roll;
+   float marks;
+};
+
+struct Student s1;
+struct Student *ptr;
+
+ptr = &s1;
+</pre>
+
+<p>
+Here:
+<ul>
+<li>ptr stores address of s1</li>
+<li>Access using arrow operator</li>
+</ul>
+</p>
+
+</div>
+
+
+<!-- 4.4 EXAMPLE PROGRAM -->
+<div class="theory-card" id="s4-example">
+<h4>4.4 Example Program</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea oninput="updateOutput(this)">
+#include <stdio.h>
+
+struct Student {
+   int roll;
+   float marks;
+};
+
+int main() {
+
+   struct Student s1 = {101, 85.5};
+   struct Student *ptr;
+
+   ptr = &s1;
+
+   printf("Roll: %d\n", ptr->roll);
+   printf("Marks: %.1f\n", ptr->marks);
+
+   return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+Roll: 101
+Marks: 85.5
+</div>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- 4.5 ARROW OPERATOR -->
+<div class="theory-card" id="s4-arrow">
+<h4>4.5 Arrow Operator (->)</h4>
+
+<p>
+When using structure pointer, we must use:
+</p>
+
+<pre>
+ptr->variableName
+</pre>
+
+<p>
+This is equal to:
+</p>
+
+<pre>
+(*ptr).variableName
+</pre>
+
+<p>
+Both mean same, but arrow operator is easier.
+</p>
+
+<img src="https://i.ytimg.com/vi/k3hZELZg4_U/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAato0A4sdxnISxncvyU07G47XFfg" class="content-image">
+
+</div>
+
+
+<!-- 4.6 EXAM POINTS -->
+<div class="theory-card" id="s4-exam">
+<h4>4.6 Important Exam Points</h4>
+
+<ul>
+<li>Structure pointer stores address of structure.</li>
+<li>Declared using * symbol.</li>
+<li>Access members using arrow operator (->).</li>
+<li>Very important in dynamic memory allocation.</li>
+<li>Frequently asked in exams.</li>
+</ul>
+
+<p>
+Exam Definition:
+</p>
+
+<p>
+A pointer to structure is a pointer variable that stores
+the address of a structure and accesses its members
+using arrow operator (->).
+</p>
+
+</div>
+</div>
+
+<!-- ================= SECTION 5 ================= -->
+<div class="section">
+
+<span class="badge-unit">Section 5</span>
+<h2 class="topic-header">5. Pointers and Strings</h2>
+
+
+<!-- 5.1 INTRODUCTION -->
+<div class="theory-card" id="s5-intro">
+<h4>5.1 Introduction</h4>
+
+<p>
+In C programming, a <strong>string</strong> is nothing but an 
+array of characters ending with '\0'.
+</p>
+
+<p>
+A pointer can directly point to the first character of a string.
+This makes string handling easier and faster.
+</p>
+
+<p>
+Important:
+<ul>
+<li>String = character array</li>
+<li>Pointer = stores address of first character</li>
+</ul>
+</p>
+
+<img src="https://media.licdn.com/dms/image/v2/D5612AQGQ4bWeDWWUGA/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1714780925455?e=2147483647&v=beta&t=SkOO-qca9Q83QtuMZHnfiV-HVn94tgAf3DBtRBrpuug" class="content-image">
+
+</div>
+
+
+<!-- 5.2 RELATIONSHIP -->
+<div class="theory-card" id="s5-relationship">
+<h4>5.2 Pointer & String Relationship</h4>
+
+<p>
+When we write:
+</p>
+
+<pre>
+char name[] = "Rahul";
+</pre>
+
+<p>
+The name itself acts like a pointer to first character.
+</p>
+
+<p>
+Similarly:
+</p>
+
+<pre>
+char *ptr = "Rahul";
+</pre>
+
+<p>
+Here ptr stores the address of first character 'R'.
+</p>
+
+</div>
+
+
+<!-- 5.3 DECLARATION -->
+<div class="theory-card" id="s5-syntax">
+<h4>5.3 Declaration</h4>
+
+<pre>
+char str[] = "Hello";   // String using array
+
+char *ptr = "Hello";    // String using pointer
+</pre>
+
+<p>
+Difference:
+<ul>
+<li>Array → Memory allocated inside program</li>
+<li>Pointer → Points to string literal</li>
+</ul>
+</p>
+
+</div>
+
+
+<!-- 5.4 EXAMPLE PROGRAM -->
+<div class="theory-card" id="s5-example">
+<h4>5.4 Example Program</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea oninput="updateOutput(this)">
+#include <stdio.h>
+
+int main() {
+
+   char *ptr = "Data Structures";
+
+   printf("String: %s\n", ptr);
+   printf("First Character: %c\n", *ptr);
+
+   ptr++;   // move pointer to next character
+
+   printf("After Increment: %s\n", ptr);
+
+   return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+String: Data Structures
+First Character: D
+After Increment: ata Structures
+</div>
+</div>
+
+</div>
+
+<p>
+Notice:
+<ul>
+<li>*ptr gives first character</li>
+<li>ptr++ moves pointer to next character</li>
+</ul>
+</p>
+
+</div>
+
+
+<!-- 5.5 ARRAY VS POINTER -->
+<div class="theory-card" id="s5-array-vs-pointer">
+<h4>5.5 Array vs Pointer</h4>
+
+<table style="width:100%; border-collapse:collapse;">
+<tr>
+<th style="border:1px solid #ccc; padding:10px;">Character Array</th>
+<th style="border:1px solid #ccc; padding:10px;">Character Pointer</th>
+</tr>
+
+<tr>
+<td style="border:1px solid #ccc; padding:10px;">
+Memory is fixed and changeable
+</td>
+<td style="border:1px solid #ccc; padding:10px;">
+Points to string literal (read-only)
+</td>
+</tr>
+
+<tr>
+<td style="border:1px solid #ccc; padding:10px;">
+char str[] = "Hello";
+</td>
+<td style="border:1px solid #ccc; padding:10px;">
+char *ptr = "Hello";
+</td>
+</tr>
+
+<tr>
+<td style="border:1px solid #ccc; padding:10px;">
+str[0] = 'h'; ✔ Allowed
+</td>
+<td style="border:1px solid #ccc; padding:10px;">
+ptr[0] = 'h'; ❌ Not allowed
+</td>
+</tr>
+</table>
+
+<img src="https://cdn.slidesharecdn.com/ss_thumbnails/pointersvsarrays-230119070931-abc61334-thumbnail.jpg?width=640&height=640&fit=bounds" class="content-image">
+
+</div>
+
+
+<!-- 5.6 EXAM POINTS -->
+<div class="theory-card" id="s5-exam">
+<h4>5.6 Important Exam Points</h4>
+
+<ul>
+<li>String is array of characters.</li>
+<li>Pointer stores address of first character.</li>
+<li>*ptr accesses character.</li>
+<li>ptr++ moves to next character.</li>
+<li>Very important for string manipulation.</li>
+</ul>
+
+<p>
+Exam Definition:
+</p>
+
+<p>
+A string in C can be accessed using pointers.
+A character pointer stores the address of the first character
+of the string and allows traversal using pointer arithmetic.
+</p>
+
+</div>
+</div>
+
+<!-- ================= SECTION 6 ================= -->
+<div class="section">
+
+<span class="badge-unit">Section 6</span>
+<h2 class="topic-header">6. Pointers and Functions</h2>
+
+
+<!-- 6.1 INTRODUCTION -->
+<div class="theory-card" id="s6-intro">
+<h4>6.1 Introduction</h4>
+
+<p>
+In C programming, pointers can be passed to functions.
+</p>
+
+<p>
+When we pass a pointer, we are actually passing the 
+<strong>address of a variable</strong>.
+</p>
+
+<p>
+This allows the function to modify the original variable.
+</p>
+
+<img src="https://www.w3resource.com/w3r_images/c-pointer-function-variable-pointer.png" class="content-image">
+
+</div>
+
+
+<!-- 6.2 WHY WE NEED POINTERS -->
+<div class="theory-card" id="s6-need">
+<h4>6.2 Why Use Pointers in Functions?</h4>
+
+<p>
+Normally, C uses <strong>Pass by Value</strong>.
+</p>
+
+<p>
+This means:
+<ul>
+<li>A copy of variable is sent</li>
+<li>Original variable is not changed</li>
+</ul>
+</p>
+
+<p>
+But sometimes we want to modify the original value.
+For that, we use pointers.
+</p>
+
+</div>
+
+
+<!-- 6.3 PASS BY VALUE -->
+<div class="theory-card" id="s6-passvalue">
+<h4>6.3 Without Pointer (Pass by Value)</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea oninput="updateOutput(this)">
+#include <stdio.h>
+
+void change(int x) {
+   x = 100;
+}
+
+int main() {
+
+   int a = 10;
+   change(a);
+
+   printf("Value of a: %d\n", a);
+
+   return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+Value of a: 10
+</div>
+</div>
+
+</div>
+
+<p>
+Notice:
+<ul>
+<li>Original value did NOT change</li>
+<li>Only copy was modified</li>
+</ul>
+</p>
+
+</div>
+
+
+<!-- 6.4 PASS BY REFERENCE -->
+<div class="theory-card" id="s6-passref">
+<h4>6.4 With Pointer (Pass by Reference)</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea oninput="updateOutput(this)">
+#include <stdio.h>
+
+void change(int *x) {
+   *x = 100;
+}
+
+int main() {
+
+   int a = 10;
+   change(&a);
+
+   printf("Value of a: %d\n", a);
+
+   return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+Value of a: 100
+</div>
+</div>
+
+</div>
+
+<p>
+Here:
+<ul>
+<li>We passed address using &</li>
+<li>*x modified original value</li>
+<li>Original value changed</li>
+</ul>
+</p>
+
+</div>
+
+
+<!-- 6.5 SWAP EXAMPLE -->
+<div class="theory-card" id="s6-example">
+<h4>6.5 Swap Example Using Pointers</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea oninput="updateOutput(this)">
+#include <stdio.h>
+
+void swap(int *a, int *b) {
+
+   int temp;
+   temp = *a;
+   *a = *b;
+   *b = temp;
+}
+
+int main() {
+
+   int x = 5, y = 10;
+
+   swap(&x, &y);
+
+   printf("x = %d\n", x);
+   printf("y = %d\n", y);
+
+   return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+x = 10
+y = 5
+</div>
+</div>
+
+</div>
+
+<p>
+This is one of the most important real-time uses of pointers.
+</p>
+
+</div>
+
+
+<!-- 6.6 EXAM POINTS -->
+<div class="theory-card" id="s6-exam">
+<h4>6.6 Important Exam Points</h4>
+
+<ul>
+<li>Pass by value does not change original data.</li>
+<li>Pass by reference uses pointers.</li>
+<li>* is used to access value at address.</li>
+<li>& is used to pass address.</li>
+<li>Very important for swapping and data modification.</li>
+</ul>
+
+<p>
+Exam Definition:
+</p>
+
+<p>
+Pointers can be passed to functions in C to achieve pass by reference.
+This allows modification of original variables by sending their addresses.
+</p>
+
+</div>
+</div>
+
+<!-- ================= SECTION 7 ================= -->
+<div class="section">
+
+<span class="badge-unit">Section 7</span>
+<h2 class="topic-header">7. Pointer to Pointer</h2>
+
+
+<!-- 7.1 INTRODUCTION -->
+<div class="theory-card" id="s7-intro">
+<h4>7.1 Introduction</h4>
+
+<p>
+A <strong>Pointer to Pointer</strong> is a pointer that stores 
+the address of another pointer.
+</p>
+
+<p>
+It is also called a <strong>Double Pointer</strong>.
+</p>
+
+<p>
+Normal pointer → stores address of variable  
+Double pointer → stores address of pointer
+</p>
+
+<img src="https://media.licdn.com/dms/image/v2/D4D12AQHVpJwu81Hg5w/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1700839987412?e=2147483647&v=beta&t=IPdTyrwGy0dE46lFz3VHViZORzvoSnkMvLtFCKC0h8Q" class="content-image">
+
+</div>
+
+
+<!-- 7.2 WHY WE NEED -->
+<div class="theory-card" id="s7-need">
+<h4>7.2 Why We Need Pointer to Pointer?</h4>
+
+<p>
+It is used when:
+</p>
+
+<ul>
+<li>Dynamic memory allocation</li>
+<li>Working with 2D arrays</li>
+<li>Passing pointer to function</li>
+<li>Advanced data structures (Linked Lists)</li>
+</ul>
+
+<p>
+It helps in modifying pointer itself.
+</p>
+
+</div>
+
+
+<!-- 7.3 SYNTAX -->
+<div class="theory-card" id="s7-syntax">
+<h4>7.3 Declaration & Syntax</h4>
+
+<pre>
+int x = 10;
+
+int *p;      // pointer
+int **pp;    // pointer to pointer
+
+p = &x;
+pp = &p;
+</pre>
+
+<p>
+Here:
+<ul>
+<li>p stores address of x</li>
+<li>pp stores address of p</li>
+</ul>
+</p>
+
+</div>
+
+
+<!-- 7.4 BASIC EXAMPLE -->
+<div class="theory-card" id="s7-example">
+<h4>7.4 Basic Example</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea oninput="updateOutput(this)">
+#include <stdio.h>
+
+int main() {
+
+   int x = 10;
+
+   int *p = &x;
+   int **pp = &p;
+
+   printf("Value of x: %d\n", x);
+   printf("Using p: %d\n", *p);
+   printf("Using pp: %d\n", **pp);
+
+   return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output</div>
+<div class="console">
+Value of x: 10
+Using p: 10
+Using pp: 10
+</div>
+</div>
+
+</div>
+
+<p>
+Notice:
+<ul>
+<li>*p gives value of x</li>
+<li>**pp also gives value of x</li>
+</ul>
+</p>
+
+</div>
+
+
+<!-- 7.5 MEMORY UNDERSTANDING -->
+<div class="theory-card" id="s7-memory">
+<h4>7.5 Memory Representation</h4>
+
+<p>
+Let’s understand step by step:
+</p>
+
+<pre>
+x  → 10
+p  → address of x
+pp → address of p
+</pre>
+
+<p>
+Access levels:
+</p>
+
+<ul>
+<li>x → value</li>
+<li>*p → value of x</li>
+<li>**pp → value of x</li>
+</ul>
+
+<p>
+Each star (*) removes one level of indirection.
+</p>
+
+</div>
+
+
+<!-- 7.6 EXAM POINTS -->
+<div class="theory-card" id="s7-exam">
+<h4>7.6 Important Exam Points</h4>
+
+<ul>
+<li>Pointer to pointer stores address of another pointer.</li>
+<li>Declared using ** symbol.</li>
+<li>**pp accesses original value.</li>
+<li>Used in dynamic memory and linked lists.</li>
+<li>Frequently asked in exams.</li>
+</ul>
+
+<p>
+Exam Definition:
+</p>
+
+<p>
+A pointer to pointer is a pointer variable that stores 
+the address of another pointer and is declared using ** symbol.
+</p>
+
+</div>
+</div>
+
+<!-- ================= SECTION 8 ================= -->
+<div class="section">
+
+<span class="badge-unit">Section 8</span>
+<h2 class="topic-header">8. Dynamic Memory Allocation</h2>
+
+
+<!-- 8.1 INTRODUCTION -->
+<div class="theory-card" id="s8-intro">
+<h4>8.1 Introduction</h4>
+
+<p>
+Normally, memory in C is allocated at compile time.
+This is called <strong>Static Memory Allocation</strong>.
+</p>
+
+<p>
+But sometimes we don’t know how much memory is needed.
+In such cases, memory is allocated during runtime.
+This is called <strong>Dynamic Memory Allocation (DMA)</strong>.
+</p>
+
+<p>
+Dynamic memory is allocated from <strong>Heap memory</strong>.
+</p>
+
+<img src="https://www.trytoprogram.com/images/memory-diagram-c.jpg" class="content-image">
+
+</div>
+
+
+<!-- 8.2 WHY WE NEED DMA -->
+<div class="theory-card" id="s8-need">
+<h4>8.2 Why We Need Dynamic Memory?</h4>
+
+<ul>
+<li>When size is unknown at compile time</li>
+<li>To create flexible data structures</li>
+<li>To use memory efficiently</li>
+<li>To avoid memory wastage</li>
+</ul>
+
+<p>
+Example:
+If user enters number of students at runtime,
+we cannot use fixed array.
+So we use malloc().
+</p>
+
+</div>
+
+
+<!-- 8.3 MEMORY FUNCTIONS -->
+<div class="theory-card" id="s8-functions">
+<h4>8.3 Dynamic Memory Functions</h4>
+
+<p>
+These functions are available in:
+</p>
+
+<pre>
+#include &lt;stdlib.h&gt;
+</pre>
+
+<ul>
+<li>malloc()</li>
+<li>calloc()</li>
+<li>realloc()</li>
+<li>free()</li>
+</ul>
+
+<img src="https://i.ytimg.com/vi/mbPU0IL9eAo/sddefault.jpg" class="content-image">
+
+</div>
+
+
+<!-- 8.4 MALLOC -->
+<div class="theory-card" id="s8-malloc">
+<h4>8.4 malloc()</h4>
+
+<p>
+malloc() allocates memory but does NOT initialize it.
+</p>
+
+<pre>
+ptr = (int*) malloc(size * sizeof(int));
+</pre>
+
+<p>
+Example:
+</p>
+
+<pre>
+int *ptr;
+ptr = (int*) malloc(5 * sizeof(int));
+</pre>
+
+</div>
+
+
+<!-- 8.5 CALLOC -->
+<div class="theory-card" id="s8-calloc">
+<h4>8.5 calloc()</h4>
+
+<p>
+calloc() allocates memory and initializes it to zero.
+</p>
+
+<pre>
+ptr = (int*) calloc(n, sizeof(int));
+</pre>
+
+<p>
+Difference:
+</p>
+
+<ul>
+<li>malloc → garbage values</li>
+<li>calloc → initialized to 0</li>
+</ul>
+
+</div>
+
+
+<!-- 8.6 REALLOC -->
+<div class="theory-card" id="s8-realloc">
+<h4>8.6 realloc()</h4>
+
+<p>
+realloc() changes the size of previously allocated memory.
+</p>
+
+<pre>
+ptr = realloc(ptr, new_size);
+</pre>
+
+<p>
+Used when we want to increase or decrease memory size.
+</p>
+
+</div>
+
+
+<!-- 8.7 FREE -->
+<div class="theory-card" id="s8-free">
+<h4>8.7 free()</h4>
+
+<p>
+free() releases allocated memory.
+</p>
+
+<pre>
+free(ptr);
+</pre>
+
+<p>
+If we don’t free memory → Memory Leak.
+</p>
+
+</div>
+
+
+<!-- 8.8 COMPLETE EXAMPLE -->
+<div class="theory-card" id="s8-example">
+<h4>8.8 Complete Example</h4>
+
+<div class="ide-shell">
+
+<div class="code-block">
+<textarea oninput="updateOutput(this)">
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+
+   int n;
+   printf("Enter number of elements: ");
+   scanf("%d", &n);
+
+   int *ptr;
+
+   ptr = (int*) malloc(n * sizeof(int));
+
+   for(int i=0; i<n; i++){
+       ptr[i] = i+1;
+   }
+
+   printf("Elements are:\n");
+
+   for(int i=0; i<n; i++){
+       printf("%d ", ptr[i]);
+   }
+
+   free(ptr);
+
+   return 0;
+}
+</textarea>
+</div>
+
+<div class="output-block">
+<div class="output-title">Expected Output (Example Input: 3)</div>
+<div class="console">
+Enter number of elements: 3
+Elements are:
+1 2 3
+</div>
+</div>
+
+</div>
+
+<p>
+Notice:
+<ul>
+<li>Memory allocated at runtime</li>
+<li>Used pointer to access elements</li>
+<li>Freed memory at end</li>
+</ul>
+</p>
+
+</div>
+
+
+<!-- 8.9 EXAM POINTS -->
+<div class="theory-card" id="s8-exam">
+<h4>8.9 Important Exam Points</h4>
+
+<ul>
+<li>DMA uses heap memory.</li>
+<li>malloc() → allocates memory.</li>
+<li>calloc() → allocates + initializes.</li>
+<li>realloc() → resizes memory.</li>
+<li>free() → releases memory.</li>
+<li>Memory leak occurs if free() not used.</li>
+</ul>
+
+<p>
+Exam Definition:
+</p>
+
+<p>
+Dynamic Memory Allocation is the process of allocating 
+memory at runtime using functions like malloc(), calloc(), 
+realloc(), and free() from stdlib.h.
+</p>
+
+</div>
+</div>
+
+
+</div>
+
+<footer>
+<h3>ANURAG UNIVERSITY</h3>
+<p>Department of Computer Science & Engineering</p>
+<p>Data Structures • UNIT II</p>
+<p style="margin-top:30px;font-size:.85rem;opacity:.6;">
+© 2026 Anurag University • All Rights Reserved
+</p>
+</footer>
+
+</body>
+</html>
+>>>>>>> b1b26ef39d808d5c748be1c3aff4dc092cc51701
